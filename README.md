@@ -9,7 +9,7 @@ Aplikasi ujian berbasis komputer (CBT) dalam satu file HTML, siap dijalankan lan
 - Penilaian otomatis pilihan ganda: **2 poin per jawaban benar** (maks. 80)
 - Koreksi uraian oleh guru/pemilik: **0–4 poin per soal** (maks. 20)
 - Nilai akhir otomatis: **PG + Uraian = maks. 100**
-- Timer ujian bawaan **90 menit** (dapat diubah di Panel Pemilik)
+- Timer ujian bawaan **120 menit** (dapat diubah di Panel Pemilik)
 - Mode keamanan (deteksi pindah tab, alarm, dan pengawasan)
 - Panel pemilik dengan PIN untuk koreksi nilai dan unduh CSV
 - Integrasi Google Form / Google Spreadsheet melalui Google Apps Script (opsional)
