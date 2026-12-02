@@ -278,7 +278,7 @@
                                 </div>
                                 <textarea id="uraian-textarea" rows="7" oninput="handleUraianInput(this.value)" placeholder="Ketik jawaban uraian Anda di sini..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-sm sm:text-base text-slate-800 leading-relaxed resize-y select-text"></textarea>
                                 <div class="flex items-center justify-between text-xs">
-                                    <span id="uraian-min-hint" class="text-slate-500">Minimal 20 karakter agar terhitung terjawab lengkap.</span>
+                                    <span id="uraian-min-hint" class="text-slate-500">Minimal 40 karakter agar terhitung terjawab lengkap.</span>
                                     <button type="button" onclick="clearCurrentAnswer()" class="text-rose-600 hover:text-rose-700 font-semibold">Bersihkan Jawaban</button>
                                 </div>
                             </div>
@@ -566,11 +566,11 @@
             <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5 text-sm">
                 <div class="flex justify-between">
                     <span class="text-slate-600">Pilihan Ganda Dijawab</span>
-                    <strong id="confirm-pg-stat" class="text-emerald-600">0 / 10</strong>
+                    <strong id="confirm-pg-stat" class="text-emerald-600">0 / 40</strong>
                 </div>
                 <div class="flex justify-between">
                     <span class="text-slate-600">Soal Uraian Dijawab</span>
-                    <strong id="confirm-uraian-stat" class="text-emerald-600">0 / 3</strong>
+                    <strong id="confirm-uraian-stat" class="text-emerald-600">0 / 5</strong>
                 </div>
                 <div class="flex justify-between">
                     <span class="text-slate-600">Soal Ditandai Ragu-ragu</span>
@@ -995,7 +995,7 @@ function doGet(e) {
         id: r[1] || ("U" + i),
         category: r[2] || "Uraian",
         text: r[3],
-        minChars: 20
+        minChars: 40
       });
     }
   }
