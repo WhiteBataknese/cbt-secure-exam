@@ -67,11 +67,11 @@
                             <input type="text" id="input-nama" required autocomplete="name" placeholder="Ketik nama lengkap Anda..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none transition text-base font-medium text-slate-900 select-text">
                         </div>
 
-                        <!-- Pilihan Kelas VII, VIII, IX (Tombol Sentuh Besar Ramah HP) -->
+                        <!-- Pilihan Kelas VII & VIII (Tombol Sentuh Besar Ramah HP) -->
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-2">Pilih Kelas</label>
                             <input type="hidden" id="input-kelas" value="">
-                            <div class="grid grid-cols-3 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Pilih Kelas">
+                            <div class="grid grid-cols-2 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Pilih Kelas">
                                 <button type="button" id="btn-kelas-VII" onclick="selectKelas('VII')" class="kelas-option-btn py-3.5 px-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 text-slate-700 font-extrabold text-base transition active:scale-95 flex flex-col items-center justify-center">
                                     <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">Kelas</span>
                                     <span class="text-lg">VII</span>
@@ -80,17 +80,13 @@
                                     <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">Kelas</span>
                                     <span class="text-lg">VIII</span>
                                 </button>
-                                <button type="button" id="btn-kelas-IX" onclick="selectKelas('IX')" class="kelas-option-btn py-3.5 px-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 text-slate-700 font-extrabold text-base transition active:scale-95 flex flex-col items-center justify-center">
-                                    <span class="text-[10px] font-semibold uppercase tracking-wider opacity-70">Kelas</span>
-                                    <span class="text-lg">IX</span>
-                                </button>
                             </div>
                         </div>
 
                         <!-- Info Ringkas Paket Soal -->
                         <div class="px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-600 flex items-center justify-between">
-                            <span id="summary-counts">10 PG • 3 Uraian</span>
-                            <span class="text-indigo-600 font-bold" id="summary-duration">45 Menit</span>
+                            <span id="summary-counts">40 PG • 5 Uraian</span>
+                            <span class="text-indigo-600 font-bold" id="summary-duration">90 Menit</span>
                         </div>
 
                         <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-extrabold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2">
@@ -194,7 +190,7 @@
                         <!-- Timer Hitung Mundur -->
                         <div id="timer-box" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm shadow-sm">
                             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span id="exam-timer">45:00</span>
+                            <span id="exam-timer">90:00</span>
                         </div>
 
                         <!-- Tombol Buka Navigasi Soal di Layar Mobile/Tablet -->
@@ -211,11 +207,11 @@
                         <div class="flex items-center gap-2">
                             <button type="button" id="tab-btn-pg" onclick="switchExamSection('pg')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2">
                                 <span>1. Pilihan Ganda</span>
-                                <span id="tab-count-pg" class="px-1.5 py-0.5 rounded-md text-[11px] bg-white/20">0/10</span>
+                                <span id="tab-count-pg" class="px-1.5 py-0.5 rounded-md text-[11px] bg-white/20">0/40</span>
                             </button>
                             <button type="button" id="tab-btn-uraian" onclick="switchExamSection('uraian')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2">
                                 <span>2. Soal Uraian</span>
-                                <span id="tab-count-uraian" class="px-1.5 py-0.5 rounded-md text-[11px] bg-slate-200 text-slate-700">0/3</span>
+                                <span id="tab-count-uraian" class="px-1.5 py-0.5 rounded-md text-[11px] bg-slate-200 text-slate-700">0/5</span>
                             </button>
                         </div>
                         <button type="button" onclick="openSubmitConfirmModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
@@ -260,8 +256,13 @@
                             <p id="question-category" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Topik Umum</p>
                             
                             <!-- Teks Soal -->
-                            <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+                            <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-4 whitespace-pre-line">
                                 Memuat pertanyaan...
+                            </div>
+
+                            <!-- Ilustrasi Soal (jika ada) -->
+                            <div id="question-image-wrap" class="hidden mb-6">
+                                <img id="question-image" src="" alt="Ilustrasi soal" class="max-h-72 w-auto max-w-full mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
                             </div>
 
                             <!-- Kontainer Opsi Pilihan Ganda -->
@@ -337,19 +338,23 @@
 
                 <!-- Grid Ringkasan Performa -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Nilai PG -->
+                    <!-- Nilai Akhir -->
                     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Skor Pilihan Ganda</p>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Nilai Akhir</p>
                         <div class="mt-2 flex items-baseline gap-2">
-                            <span id="res-pg-score" class="text-4xl font-extrabold text-indigo-600">0</span>
-                            <span class="text-sm font-semibold text-slate-400">/ 100</span>
+                            <span id="res-final-score" class="text-4xl font-extrabold text-indigo-600">—</span>
+                            <span id="res-final-max" class="text-sm font-semibold text-slate-400">/ 100</span>
                         </div>
-                        <span id="res-predicate" class="inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">Predikat</span>
+                        <span id="res-predicate" class="inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700">Menunggu koreksi uraian</span>
                     </div>
 
-                    <!-- Rincian Benar / Salah PG -->
+                    <!-- Nilai & Rincian Pilihan Ganda -->
                     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Akurasi Pilihan Ganda</p>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Pilihan Ganda <span class="normal-case font-medium">(2 poin/soal)</span></p>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span id="res-pg-score" class="text-4xl font-extrabold text-indigo-600">0</span>
+                            <span id="res-pg-max" class="text-sm font-semibold text-slate-400">/ 80</span>
+                        </div>
                         <div class="mt-3 space-y-1.5 text-sm">
                             <div class="flex justify-between"><span class="text-emerald-600 font-semibold">Benar</span><strong id="res-pg-correct">0</strong></div>
                             <div class="flex justify-between"><span class="text-rose-600 font-semibold">Salah</span><strong id="res-pg-wrong">0</strong></div>
@@ -357,14 +362,17 @@
                         </div>
                     </div>
 
-                    <!-- Status Uraian -->
+                    <!-- Nilai & Status Uraian -->
                     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Status Soal Uraian</p>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Uraian <span class="normal-case font-medium">(4 poin/soal)</span></p>
                         <div class="mt-2 flex items-baseline gap-1.5">
-                            <span id="res-uraian-done" class="text-3xl font-extrabold text-slate-900">0</span>
-                            <span id="res-uraian-total" class="text-sm font-semibold text-slate-400">/ 3 Terjawab</span>
+                            <span id="res-uraian-score" class="text-4xl font-extrabold text-slate-900">—</span>
+                            <span id="res-uraian-max" class="text-sm font-semibold text-slate-400">/ 20</span>
                         </div>
-                        <p class="mt-2 text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg font-medium">Menunggu koreksi &amp; penilaian guru</p>
+                        <p class="mt-2 text-xs font-semibold text-slate-600">
+                            <span id="res-uraian-done">0</span><span id="res-uraian-total">/ 5 Terjawab</span>
+                        </p>
+                        <p id="res-uraian-status" class="mt-1 text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg font-medium">Menunggu koreksi &amp; penilaian guru</p>
                     </div>
 
                     <!-- Integritas & Waktu -->
@@ -394,7 +402,7 @@
                     <!-- Progress Bar Persentase Ketuntasan -->
                     <div class="space-y-2">
                         <div class="flex justify-between text-xs font-semibold">
-                            <span class="text-slate-600">Tingkat Ketepatan Pilihan Ganda</span>
+                            <span class="text-slate-600">Capaian Nilai</span>
                             <span id="res-bar-label" class="text-indigo-600">0%</span>
                         </div>
                         <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
@@ -686,7 +694,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Durasi Ujian (Menit)</label>
-                            <input type="number" id="input-cfg-duration" min="5" max="180" value="45" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs select-text">
+                            <input type="number" id="input-cfg-duration" min="5" max="180" value="90" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs select-text">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Batas Kesempatan Keamanan</label>
@@ -759,11 +767,12 @@
                                     <th class="p-3">Waktu</th>
                                     <th class="p-3">Nama</th>
                                     <th class="p-3">Kelas</th>
-                                    <th class="p-3">Skor PG</th>
-                                    <th class="p-3">Benar/Salah</th>
-                                    <th class="p-3">Uraian</th>
+                                    <th class="p-3">PG <span class="font-medium text-slate-500">(maks 80)</span></th>
+                                    <th class="p-3">Uraian <span class="font-medium text-slate-500">(maks 20)</span></th>
+                                    <th class="p-3">Nilai Akhir</th>
                                     <th class="p-3">Pelanggaran</th>
                                     <th class="p-3">Status</th>
+                                    <th class="p-3">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="spreadsheet-table-body" class="divide-y divide-slate-100">
@@ -802,6 +811,41 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL 6: KOREKSI NILAI URAIAN KHUSUS PEMILIK                          -->
+    <!-- ===================================================================== -->
+    <div id="modal-grading" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-5 sm:p-6 border-b border-slate-200 flex items-start justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Koreksi Jawaban Uraian</h3>
+                    <p class="text-xs text-slate-500 mt-0.5" id="grading-student-info">Peserta</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-grading')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition" aria-label="Tutup">
+                    ✕
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4" id="grading-list">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+            <div class="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 rounded-b-3xl flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Skor PG: <strong id="grading-pg-score" class="text-indigo-700">0</strong> / 80 •
+                    Uraian: <strong id="grading-essay-total" class="text-indigo-700">0</strong> / 20 •
+                    <span class="font-extrabold text-slate-900">Nilai Akhir: <span id="grading-final-score">0</span> / 100</span>
+                </p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('modal-grading')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                        Batal
+                    </button>
+                    <button type="button" onclick="saveEssayGrades()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+                        Simpan Nilai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- LOGIKA JAVASCRIPT APLIKASI CBT & KEAMANAN                             -->
     <!-- ===================================================================== -->
     <script>
@@ -811,149 +855,112 @@
          * =====================================================================
          * Dapat diganti secara dinamis melalui Google Apps Script (doGet).
          */
-        const DEFAULT_QUESTIONS_PG = [
-            {
-                id: 'PG1',
-                category: 'Informatika & Jaringan',
-                text: 'Protokol standar yang digunakan untuk mengirimkan halaman web secara terenkripsi antara server dan peramban (browser) adalah...',
-                options: {
-                    A: 'FTP (File Transfer Protocol)',
-                    B: 'HTTPS (Hypertext Transfer Protocol Secure)',
-                    C: 'SMTP (Simple Mail Transfer Protocol)',
-                    D: 'DHCP (Dynamic Host Configuration Protocol)'
-                },
-                correct: 'B'
+        const QUESTION_BANKS = {
+            VII: {
+                label: "Kelas VII",
+                pg: [
+                    {"id": "VII-PG1", "category": "Permainan Invasi (Bola Besar)", "text": "Bagian kaki yang paling tepat digunakan untuk mengumpan bola pendek secara akurat dalam sepak bola adalah ...", "options": {"A": "punggung kaki penuh", "B": "sisi dalam kaki", "C": "ujung jari kaki", "D": "tumit kaki"}, "correct": "B"},
+                    {"id": "VII-PG2", "category": "Permainan Invasi (Bola Besar)", "text": "Ciri gerakan lanjutan (follow-through) yang benar pada operan dada bola basket adalah ...", "options": {"A": "siku tetap ditekuk dan bola dilepas dari samping pinggang", "B": "lengan menyilang di depan dada dengan telapak tangan menghadap atas", "C": "kedua tangan ditarik cepat ke belakang tepat setelah bola lepas", "D": "kedua lengan lurus ke depan dengan telapak tangan menghadap ke luar"}, "correct": "D"},
+                    {"id": "VII-PG3", "category": "Permainan Invasi (Bola Besar)", "text": "Saat menggiring bola basket, agar dapat membaca posisi teman dan lawan, pandangan pemain sebaiknya ...", "options": {"A": "diarahkan ke depan dan sesekali melirik bola", "B": "terus tertuju pada bola agar tidak lepas dari tangan", "C": "diarahkan ke lantai tepat di bawah bola yang memantul", "D": "tertuju pada kaki lawan yang berada paling dekat"}, "correct": "A"},
+                    {"id": "VII-PG4", "category": "Permainan Invasi (Bola Besar)", "text": "Pada servis bawah bola voli, lengan pemukul diayunkan dengan arah ...", "options": {"A": "dari samping badan menyilang ke arah dada", "B": "dari atas kepala lurus ke bawah", "C": "dari belakang bawah ke depan atas seperti bandul", "D": "dari depan wajah menarik ke belakang pinggang"}, "correct": "C"},
+                    {"id": "VII-PG5", "category": "Permainan Invasi (Bola Besar)", "text": "Bagian tubuh yang mengenai bola pada passing bawah bola voli adalah ...", "options": {"A": "ujung jari-jari kedua tangan yang direntangkan", "B": "telapak tangan yang dibuka di depan dada", "C": "permukaan lengan bawah dekat pergelangan tangan", "D": "kepalan tangan kanan yang dipukulkan dari samping"}, "correct": "C"},
+                    {"id": "VII-PG6", "category": "Permainan Invasi (Bola Besar)", "text": "Agar bola tetap terkendali saat digiring dalam sepak bola, pemain sebaiknya ...", "options": {"A": "menyentuh bola dengan sentuhan ringan secara teratur", "B": "menendang bola kuat ke depan lalu mengejarnya", "C": "menginjak bola setiap dua langkah untuk menghentikannya", "D": "menyentuh bola hanya dengan ujung sepatu secara keras"}, "correct": "A"},
+                    {"id": "VII-PG7", "category": "Permainan Invasi (Bola Besar)", "text": "Pasangan olahraga dan jumlah pemain tiap tim di lapangan berikut yang benar adalah ...", "options": {"A": "bola voli 5 orang dan bola basket 6 orang", "B": "bola basket 11 orang dan sepak bola 5 orang", "C": "sepak bola 6 orang dan bola voli 11 orang", "D": "bola basket 5 orang dan bola voli 6 orang"}, "correct": "D"},
+                    {"id": "VII-PG8", "category": "Permainan Invasi (Bola Besar)", "text": "Dito membawa bola dalam pertandingan bola basket dan dijaga ketat oleh dua lawan. Rekan setimnya, Rudi, berdiri bebas di dekat ring tanpa penjagaan. Tindakan Dito yang paling tepat untuk menciptakan peluang mencetak skor adalah ...", "options": {"A": "terus menggiring bola di tempat sampai penjaga lawan menjauh", "B": "mengoper bola kepada Rudi yang berada di ruang kosong", "C": "menembak bola dari posisi saat itu juga", "D": "menahan bola di tangan sambil menunggu rekan lain mendekat"}, "correct": "B", "image": "assets/kelas7-pg8.png"},
+                    {"id": "VII-PG9", "category": "Permainan Invasi (Bola Besar)", "text": "Tujuan utama tim saat menyerang dalam permainan invasi adalah ...", "options": {"A": "menguasai bola dan membawanya ke area lawan untuk mencetak skor", "B": "mengumpulkan semua pemain di dekat gawang atau ring sendiri", "C": "membuat lawan kehilangan bola dengan cara menjatuhkan mereka", "D": "menjaga bola selama mungkin di area sendiri tanpa mengoper"}, "correct": "A"},
+                    {"id": "VII-PG10", "category": "Permainan Invasi (Bola Besar)", "text": "Bagian tangan yang mengenai bola pada passing atas bola voli adalah ...", "options": {"A": "pangkal telapak tangan kedua tangan yang disatukan", "B": "lengan bawah bagian luar dengan siku dibuka", "C": "punggung tangan dengan jari-jari mengepal", "D": "ujung jari kedua tangan yang dibuka seperti mangkuk"}, "correct": "D"},
+                    {"id": "VII-PG11", "category": "Permainan Invasi (Bola Besar)", "text": "Untuk menendang bola jauh dan melambung lurus ke depan dalam sepak bola, bola sebaiknya ditendang dengan ...", "options": {"A": "sisi dalam kaki", "B": "punggung kaki", "C": "ujung sepatu", "D": "tumit"}, "correct": "B"},
+                    {"id": "VII-PG12", "category": "Permainan Bola Kecil (Kasti)", "text": "Jumlah pemain dalam satu regu permainan kasti adalah ...", "options": {"A": "9 orang", "B": "11 orang", "C": "12 orang", "D": "15 orang"}, "correct": "C"},
+                    {"id": "VII-PG13", "category": "Permainan Bola Kecil (Kasti)", "text": "Sikap awal yang tepat saat akan melempar bola kasti jarak jauh adalah ...", "options": {"A": "kaki berlawanan dengan lengan pelempar berada di depan, badan menyamping", "B": "kedua kaki dirapatkan, badan menghadap lurus ke sasaran dengan lengan di samping", "C": "kaki yang sama dengan lengan pelempar di depan, tubuh membungkuk ke arah tanah", "D": "kedua kaki berjinjit, lengan lurus menggantung di depan perut"}, "correct": "A"},
+                    {"id": "VII-PG14", "category": "Permainan Bola Kecil (Kasti)", "text": "Agar bola kasti tidak terpental saat ditangkap, setelah bola menyentuh telapak tangan sebaiknya ...", "options": {"A": "jari-jari dikepalkan kuat dan lengan dikunci lurus ke depan", "B": "telapak tangan digerakkan ke samping dengan cepat", "C": "lengan dibuat kaku dan didorong ke arah bola", "D": "lengan ditarik lembut ke arah badan"}, "correct": "D"},
+                    {"id": "VII-PG15", "category": "Permainan Bola Kecil (Kasti)", "text": "Saat memukul bola kasti, pandangan mata sebaiknya ...", "options": {"A": "diarahkan ke pelempar lalu ditutup saat bola mendekat", "B": "mengikuti bola hingga mendekati tongkat pemukul", "C": "diarahkan ke penjaga yang berdiri paling jauh", "D": "dialihkan ke tanah agar ayunan lebih kuat"}, "correct": "B"},
+                    {"id": "VII-PG16", "category": "Permainan Bola Kecil (Kasti)", "text": "Dalam permainan kasti, seorang pemukul dinyatakan mati jika ...", "options": {"A": "bola pukulannya melewati penjaga paling belakang", "B": "bola pukulannya ditangkap lawan sebelum menyentuh tanah", "C": "ia berhasil mencapai tiang pertama dengan selamat", "D": "ia memukul bola ke arah sisi kosong lapangan"}, "correct": "B"},
+                    {"id": "VII-PG17", "category": "Permainan Bola Kecil (Kasti)", "text": "Perbedaan utama permainan bola kecil (kasti) dengan permainan invasi seperti sepak bola adalah ...", "options": {"A": "pada kasti kedua regu saling berebut bola langsung di tengah lapangan", "B": "pada sepak bola kedua regu bergantian menyerang dan menjaga setiap tiga menit", "C": "pada kasti regu memukul dan regu menjaga bergantian tanpa berebut bola", "D": "pada kasti seluruh pemain harus berkumpul di area yang sama sepanjang permainan"}, "correct": "C"},
+                    {"id": "VII-PG18", "category": "Permainan Bola Kecil (Kasti)", "text": "Saat berlari menuju tiang berikutnya, pelari kasti sebaiknya ...", "options": {"A": "condong ke depan dan sesekali memperhatikan posisi bola lawan", "B": "menoleh terus ke belakang sepanjang lari", "C": "berlari pelan agar tidak kelelahan sebelum tiang", "D": "berhenti sejenak di tengah lintasan menunggu keadaan aman"}, "correct": "A"},
+                    {"id": "VII-PG19", "category": "Permainan Bola Kecil (Kasti)", "text": "Dalam pertandingan kasti, regu penjaga mencatat bahwa tiga pemukul terakhir lawan selalu memukul bola jauh ke sisi kiri lapangan, padahal sisi tersebut hanya dijaga satu pemain. Strategi penjagaan yang paling tepat adalah ...", "options": {"A": "menarik semua penjaga ke sisi kanan lapangan", "B": "menempatkan semua penjaga sejajar dekat pemukul", "C": "membiarkan susunan penjaga tetap sama seperti di awal", "D": "menambah penjaga di sisi kiri dan mengurangi di sisi yang jarang dipukul"}, "correct": "D", "image": "assets/kelas7-pg19.png"},
+                    {"id": "VII-PG20", "category": "Permainan Bola Kecil (Kasti)", "text": "Cara yang benar menangkap bola kasti yang menggelinding di tanah adalah ...", "options": {"A": "berdiri tegak dengan lutut lurus dan menjangkau bola dengan satu tangan di atas kepala", "B": "membalikkan badan agar bola mengenai punggung terlebih dahulu", "C": "menekuk lutut dan merendahkan badan dengan tangan di depan jalur bola", "D": "melompat tinggi sebelum bola datang lalu menangkap dengan ujung jari"}, "correct": "C"},
+                    {"id": "VII-PG21", "category": "Permainan Bola Kecil (Kasti)", "text": "Agar lemparan bola kasti meluncur jauh, tenaga lemparan berasal dari ...", "options": {"A": "gerakan berurutan dari kaki, pinggang, bahu, hingga pergelangan tangan", "B": "kekuatan jari dan pergelangan tangan saja tanpa gerakan badan", "C": "ayunan lengan yang cepat dengan badan dibiarkan kaku di tempat", "D": "lompatan tinggi sebelum bola dilepaskan dari tangan"}, "correct": "A"},
+                    {"id": "VII-PG22", "category": "Atletik", "text": "Urutan aba-aba pada start jongkok lari jarak pendek yang benar adalah ...", "options": {"A": "“Siap” – “Bersedia” – “Ya”", "B": "“Bersedia” – “Siap” – “Ya”", "C": "“Bersedia” – “Ya” – “Siap”", "D": "“Ya” – “Bersedia” – “Siap”"}, "correct": "B"},
+                    {"id": "VII-PG23", "category": "Atletik", "text": "Pada aba-aba “Siap” dalam start jongkok, sikap tubuh yang benar adalah ...", "options": {"A": "pinggul diturunkan hingga menyentuh tumit", "B": "pinggul sejajar bahu dan kedua lutut menyentuh tanah", "C": "badan ditegakkan dan tangan diangkat dari garis start", "D": "pinggul diangkat sedikit lebih tinggi dari bahu"}, "correct": "D"},
+                    {"id": "VII-PG24", "category": "Atletik", "text": "Fungsi ayunan lengan saat berlari jarak pendek adalah ...", "options": {"A": "menambah berat badan agar langkah lebih mantap", "B": "mengurangi jumlah langkah yang dilakukan pelari", "C": "menjaga keseimbangan dan membantu irama langkah", "D": "memperlambat laju agar napas tetap teratur"}, "correct": "C"},
+                    {"id": "VII-PG25", "category": "Atletik", "text": "Cara yang benar saat memasuki garis finis pada lari jarak pendek adalah ...", "options": {"A": "terus berlari cepat hingga melewati garis finis", "B": "mulai memperlambat langkah beberapa meter sebelum garis", "C": "melompat tinggi tepat saat kaki menyentuh garis", "D": "menoleh ke lawan sambil menurunkan kecepatan di dekat garis"}, "correct": "A"},
+                    {"id": "VII-PG26", "category": "Atletik", "text": "Rani dan Sinta berlomba lari 60 meter. Rani memiliki reaksi start yang cepat dan memimpin hingga jarak 50 meter. Namun, ia mulai memperlambat langkah sekitar 5 meter sebelum garis finis, sedangkan Sinta mempertahankan kecepatan sampai melewati garis. Sinta finis lebih dulu. Penyebab utama kekalahan Rani adalah ...", "options": {"A": "reaksi start Rani yang terlalu lambat", "B": "Rani mengurangi kecepatan sebelum melewati garis finis", "C": "Rani tidak melakukan pemanasan sebelum lomba", "D": "lintasan Sinta lebih pendek daripada lintasan Rani"}, "correct": "B"},
+                    {"id": "VII-PG27", "category": "Atletik", "text": "Ciri jalan cepat yang membedakannya dari lari adalah ...", "options": {"A": "kedua kaki boleh melayang di udara bersamaan pada setiap langkah agar lebih cepat", "B": "lutut kaki depan ditekuk ketika tumit menyentuh tanah untuk menambah kecepatan", "C": "lengan dijaga tetap lurus di samping badan selama bergerak maju", "D": "salah satu kaki selalu menempel di tanah dan lutut depan lurus saat menapak"}, "correct": "D"},
+                    {"id": "VII-PG28", "category": "Atletik", "text": "Urutan tahapan gerakan lompat jauh yang benar adalah ...", "options": {"A": "tumpuan – awalan – mendarat – melayang", "B": "awalan – melayang – tumpuan – mendarat", "C": "awalan – tumpuan – melayang – mendarat", "D": "melayang – awalan – tumpuan – mendarat"}, "correct": "C"},
+                    {"id": "VII-PG29", "category": "Atletik", "text": "Pada latihan lompat jauh, Andi sering gagal karena kakinya melewati papan tumpu sehingga lompatannya tidak sah. Setelah diamati, jumlah langkah awalan Andi berbeda-beda pada setiap percobaan. Solusi yang paling tepat adalah ...", "options": {"A": "menetapkan jumlah langkah awalan dan memberi tanda ukur di lintasan", "B": "menambah kecepatan awalan sebanyak mungkin tanpa mengatur langkah", "C": "memulai awalan dari tempat yang berubah-ubah agar lebih bervariasi", "D": "menumpu dengan sengaja jauh di belakang papan agar aman"}, "correct": "A"},
+                    {"id": "VII-PG30", "category": "Atletik", "text": "Pada tolak peluru, posisi peluru sebelum ditolak yang benar adalah ...", "options": {"A": "digenggam penuh dan diayunkan di samping pinggang", "B": "diletakkan di atas kepala dengan lengan diluruskan", "C": "dipegang di belakang punggung dengan kedua tangan", "D": "diletakkan menempel di leher pada pangkal jari-jari tangan"}, "correct": "D"},
+                    {"id": "VII-PG31", "category": "Atletik", "text": "Tindakan yang paling aman pada latihan lempar adalah ...", "options": {"A": "mengambil alat lempar sambil teman lain masih melempar agar hemat waktu", "B": "melempar hanya setelah ada aba-aba dan area sasaran kosong", "C": "melempar ke segala arah agar tidak mengenai satu titik saja", "D": "berdiri di dekat pelempar untuk melihat lemparan lebih jelas"}, "correct": "B"},
+                    {"id": "VII-PG32", "category": "Kebugaran Jasmani", "text": "Contoh latihan yang paling tepat untuk meningkatkan daya tahan aerobik adalah ...", "options": {"A": "mengangkat beban sangat berat satu kali", "B": "lari secepat mungkin 20 meter lalu istirahat lama", "C": "jogging terus-menerus dengan tempo stabil selama 20 menit", "D": "duduk selonjor dan menjangkau ujung kaki sekali"}, "correct": "C"},
+                    {"id": "VII-PG33", "category": "Kebugaran Jasmani", "text": "Hasil tes duduk dan jangkau (sit and reach) menunjukkan bahwa Tika kesulitan menjangkau ujung kaki karena otot belakang paha dan punggung bawahnya kaku. Latihan yang paling sesuai untuk memperbaiki kondisi tersebut adalah ...", "options": {"A": "sit-up secepat mungkin selama satu menit penuh", "B": "lari jarak pendek berulang kali tanpa pemanasan", "C": "push-up berulang dengan tambahan beban di punggung", "D": "peregangan statis belakang paha dan punggung bawah dengan ditahan beberapa detik"}, "correct": "D"},
+                    {"id": "VII-PG34", "category": "Kebugaran Jasmani", "text": "Dalam prinsip latihan FITT, huruf “I” menunjukkan ...", "options": {"A": "intensitas (tingkat berat-ringannya latihan)", "B": "interval (jarak waktu antarsesi)", "C": "indikator (hasil tes kebugaran)", "D": "instruksi (aba-aba dari guru)"}, "correct": "A"},
+                    {"id": "VII-PG35", "category": "Kebugaran Jasmani", "text": "Latihan push-up terutama melatih ...", "options": {"A": "kelenturan otot belakang paha", "B": "kekuatan otot lengan, dada, dan bahu", "C": "daya tahan paru-paru dan jantung", "D": "kecepatan reaksi pada saat start lari"}, "correct": "B"},
+                    {"id": "VII-PG36", "category": "Kebugaran Jasmani", "text": "Tabel berikut menunjukkan hasil tes kebugaran Bima sebelum dan sesudah empat minggu latihan.\n\nJenis tes | Sebelum | Sesudah\nSit-up 1 menit | 12 kali | 20 kali\nPush-up 30 detik | 8 kali | 8 kali\nDuduk dan jangkau | 10 cm | 18 cm\nBerdasarkan data tersebut, aspek yang paling perlu ditambah porsi latihannya adalah ...", "options": {"A": "kekuatan otot perut", "B": "kelenturan punggung dan belakang paha", "C": "kekuatan dan daya tahan otot lengan", "D": "semua aspek karena tidak ada perubahan"}, "correct": "C"},
+                    {"id": "VII-PG37", "category": "Kebugaran Jasmani", "text": "Dina menghitung denyut nadinya selama 15 detik dan mendapatkan 20 denyut. Denyut nadi Dina per menit adalah ...", "options": {"A": "35 denyut", "B": "80 denyut", "C": "60 denyut", "D": "120 denyut"}, "correct": "B"},
+                    {"id": "VII-PG38", "category": "Kebugaran Jasmani", "text": "Dina berlari ringan di lapangan. Napasnya lebih cepat daripada biasanya, tetapi ia masih dapat berbicara dalam kalimat pendek dan tidak terengah-engah. Dina baru memulai latihan aerobik. Penilaian yang paling tepat tentang intensitas latihan Dina adalah ...", "options": {"A": "sedang, sesuai untuk pemula, dan dapat dilanjutkan", "B": "terlalu ringan, sehingga latihan perlu dihentikan", "C": "terlalu berat, sehingga Dina harus berhenti sekarang", "D": "tidak dapat dinilai karena tidak ada alat ukur"}, "correct": "A"},
+                    {"id": "VII-PG39", "category": "Kebugaran Jasmani", "text": "Tujuan utama pendinginan setelah berolahraga adalah ...", "options": {"A": "menaikkan denyut jantung secepat mungkin setelah latihan", "B": "menambah beban latihan sebelum berhenti", "C": "membuat otot tetap menegang selama beberapa jam", "D": "menurunkan denyut jantung dan napas secara bertahap"}, "correct": "D"},
+                    {"id": "VII-PG40", "category": "Kebugaran Jasmani", "text": "Rafi ingin meningkatkan kebugaran dan memiliki waktu latihan tiga hari dalam seminggu. Program mingguan yang paling seimbang dan aman adalah ...", "options": {"A": "Senin, Rabu, Jumat: lari cepat 60 menit setiap sesi tanpa pemanasan dan tanpa jeda istirahat", "B": "Senin, Rabu, Jumat: push-up sebanyak mungkin sampai otot tidak mampu lagi", "C": "Senin jogging 20 menit, Rabu push-up dan sit-up, Jumat peregangan dan jalan cepat, dengan pemanasan dan pendinginan", "D": "Senin, Rabu, Jumat: peregangan statis 5 menit lalu langsung berhenti berlatih"}, "correct": "C"},
+                ],
+                uraian: [
+                    {"id": "VII-U1", "category": "Uraian — Permainan Invasi", "text": "Kamu bermain sepak bola mini 5 lawan 5. Timmu menguasai bola, tetapi lawan menjaga ketat pemain yang membawa bola di tengah lapangan, sedangkan area di sisi lapangan sedang kosong.\na. Sebutkan dua keputusan (gerakan atau taktik) yang dapat diambil pemain pembawa bola.\nb. Jelaskan alasan memilih keputusan tersebut dan teknik dasar yang akan digunakan.\nc. Apa yang sebaiknya dilakukan teman setim yang tidak membawa bola? Jelaskan alasannya.", "minChars": 40, "image": "assets/kelas7-u1.png"},
+                    {"id": "VII-U2", "category": "Uraian — Bola Kecil (Kasti)", "text": "Jelaskan langkah-langkah memukul bola kasti yang benar, mulai dari sikap awal, ayunan tongkat, hingga bersiap berlari. Sebutkan juga satu kesalahan yang sering terjadi saat memukul beserta cara memperbaikinya.", "minChars": 40},
+                    {"id": "VII-U3", "category": "Uraian — Atletik", "text": "Tono mengikuti lari 60 meter. Saat aba-aba “Ya”, Tono langsung menegakkan badan dan melangkah panjang-panjang. Menjelang garis finis, ia menoleh ke lawan di sebelahnya sambil menurunkan kecepatan. Waktu Tono 9,8 detik, sedangkan pemenang lomba mencatat 9,2 detik (data cerita latihan).\na. Tentukan dua kesalahan teknik Tono.\nb. Jelaskan perbaikan untuk masing-masing kesalahan beserta alasannya.\nc. Sebutkan satu bentuk latihan yang dapat membantu Tono memperbaiki gerakannya.", "minChars": 40},
+                    {"id": "VII-U4", "category": "Uraian — Kebugaran Jasmani", "text": "Guru mencatat hasil tes kebugaran dua siswa, Adi dan Beni, pada hari yang sama.\n\nJenis tes | Adi | Beni\nSit-up 1 menit | 25 kali | 14 kali\nPush-up 30 detik | 10 kali | 18 kali\nDuduk dan jangkau | 6 cm | 20 cm\nDenyut nadi istirahat | 70 per menit | 88 per menit\na. Bandingkan kelebihan Adi dan Beni berdasarkan data tabel.\nb. Tentukan aspek kebugaran yang perlu diprioritaskan oleh masing-masing siswa, lalu sebutkan satu jenis latihan yang sesuai.\nc. Mengapa kita tidak dapat langsung menyimpulkan siapa yang lebih bugar hanya dari satu jenis tes? Jelaskan.", "minChars": 40},
+                    {"id": "VII-U5", "category": "Uraian — Kebugaran Jasmani", "text": "Temanmu ingin meningkatkan daya tahan aerobik dan kelenturan dengan berlatih tiga hari dalam seminggu. Rancanglah program latihan satu minggu untuknya.\na. Buat tabel program (hari, jenis latihan, lama atau jumlah pengulangan, dan tingkat intensitas).\nb. Jelaskan alasan pemilihan latihan dan bagaimana program tersebut memenuhi prinsip FITT.\nc. Sebutkan dua hal yang harus dilakukan agar latihan aman.", "minChars": 40},
+                ]
             },
-            {
-                id: 'PG2',
-                category: 'Logika & Algoritma',
-                text: 'Struktur data yang menerapkan prinsip LIFO (Last In, First Out) sehingga elemen terakhir yang masuk akan pertama kali dikeluarkan disebut...',
-                options: {
-                    A: 'Queue (Antrean)',
-                    B: 'Linked List',
-                    C: 'Stack (Tumpukan)',
-                    D: 'Binary Tree'
-                },
-                correct: 'C'
-            },
-            {
-                id: 'PG3',
-                category: 'Matematika Dasar',
-                text: 'Jika sebuah barisan aritmetika memiliki suku pertama U1 = 5 dan beda b = 4, maka nilai suku ke-10 (U10) adalah...',
-                options: {
-                    A: '37',
-                    B: '41',
-                    C: '45',
-                    D: '49'
-                },
-                correct: 'B'
-            },
-            {
-                id: 'PG4',
-                category: 'Bahasa Indonesia',
-                text: 'Kalimat yang memiliki pola Subjek - Predikat - Objek - Keterangan (S-P-O-K) secara tepat adalah...',
-                options: {
-                    A: 'Di perpustakaan sekolah, siswa membaca buku pelajaran.',
-                    B: 'Adik menangis tersedu-sedu semalam.',
-                    C: 'Peserta ujian mengerjakan soal dengan teliti.',
-                    D: 'Buku sejarah itu sangat tebal dan menarik.'
-                },
-                correct: 'C'
-            },
-            {
-                id: 'PG5',
-                category: 'Ilmu Pengetahuan Alam',
-                text: 'Organel sel pada tumbuhan yang berperan utama dalam proses fotosintesis karena mengandung pigmen klorofil adalah...',
-                options: {
-                    A: 'Mitokondria',
-                    B: 'Ribosom',
-                    C: 'Kloroplas',
-                    D: 'Lisosom'
-                },
-                correct: 'C'
-            },
-            {
-                id: 'PG6',
-                category: 'Keamanan Siber',
-                text: 'Upaya penipuan digital dengan menyamar sebagai lembaga resmi melalui tautan palsu guna mencuri kata sandi pengguna disebut...',
-                options: {
-                    A: 'Phishing',
-                    B: 'Firewall',
-                    C: 'Encryption',
-                    D: 'Defragmentation'
-                },
-                correct: 'A'
-            },
-            {
-                id: 'PG7',
-                category: 'Sistem Basis Data',
-                text: 'Dalam Google Spreadsheet maupun basis data relasional, setiap baris data unik yang mewakili satu entitas peserta ujian disebut...',
-                options: {
-                    A: 'Field / Kolom',
-                    B: 'Record / Baris',
-                    C: 'Query',
-                    D: 'Schema'
-                },
-                correct: 'B'
-            },
-            {
-                id: 'PG8',
-                category: 'Pengetahuan Umum',
-                text: 'Peristiwa Proklamasi Kemerdekaan Republik Indonesia dilaksanakan pada tanggal 17 Agustus 1945 di Jalan Pegangsaan Timur Nomor 56, kota...',
-                options: {
-                    A: 'Bandung',
-                    B: 'Yogyakarta',
-                    C: 'Surabaya',
-                    D: 'Jakarta'
-                },
-                correct: 'D'
-            },
-            {
-                id: 'PG9',
-                category: 'Analisis Data',
-                text: 'Nilai rata-rata (mean) dari kumpulan data nilai ujian: 70, 80, 85, 90, dan 75 adalah...',
-                options: {
-                    A: '78',
-                    B: '80',
-                    C: '82',
-                    D: '84'
-                },
-                correct: 'B'
-            },
-            {
-                id: 'PG10',
-                category: 'Literasi Digital',
-                text: 'Manfaat utama penyimpanan data berbasis komputasi awan (Cloud Computing) seperti Google Drive adalah...',
-                options: {
-                    A: 'Menghapus kebutuhan akan koneksi internet selamanya',
-                    B: 'Memungkinkan akses, kolaborasi, dan pencadangan data dari berbagai perangkat secara real-time',
-                    C: 'Mempercepat putaran kipas prosesor komputer lokal',
-                    D: 'Menonaktifkan sistem keamanan perangkat keras'
-                },
-                correct: 'B'
+            VIII: {
+                label: "Kelas VIII",
+                pg: [
+                    {"id": "VIII-PG1", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Cabang kajian yang menggambarkan gerak tubuh melalui jarak, kecepatan, dan percepatan tanpa membahas penyebab geraknya disebut ....", "options": {"A": "Kinetika", "B": "Kinematika", "C": "Anatomi", "D": "Fisiologi"}, "correct": "B"},
+                    {"id": "VIII-PG2", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Seorang siswa menganalisis mengapa pelari dapat bertambah cepat di awal lari. Ia membahas besarnya gaya dorong kaki terhadap lintasan. Kajian ini termasuk ....", "options": {"A": "Kinematika, karena membahas kecepatan pelari", "B": "Kinematika, karena mengukur waktu tempuh pelari", "C": "Kinetika, karena hanya mencatat jarak yang ditempuh pelari", "D": "Kinetika, karena membahas gaya penyebab perubahan gerak"}, "correct": "D"},
+                    {"id": "VIII-PG3", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Gerak linier adalah gerak yang lintasannya ....", "options": {"A": "lurus dari titik awal ke titik akhir", "B": "melengkung mengikuti suatu busur", "C": "berputar mengelilingi sumbu tertentu", "D": "gabungan lurus dan berputar"}, "correct": "A"},
+                    {"id": "VIII-PG4", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Bola ditendang sehingga membentuk lintasan melengkung di udara. Jika yang diamati hanya jalur perpindahan bola dari tendangan sampai mendarat, jenis geraknya adalah ....", "options": {"A": "linier", "B": "angular", "C": "kurvilinier", "D": "kombinasi linier dan angular"}, "correct": "C"},
+                    {"id": "VIII-PG5", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Gerakan yang termasuk gerak angular adalah ....", "options": {"A": "meluncur lurus di kolam setelah menolak dinding", "B": "memutar tubuh mengelilingi palang pada senam palang tunggal", "C": "bola basket melengkung di udara setelah dilempar", "D": "berlari menuju garis finis pada lintasan lurus"}, "correct": "B"},
+                    {"id": "VIII-PG6", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Seorang siswa bersepeda di jalan lurus. Roda berputar pada porosnya, sedangkan sepeda bergerak maju. Pernyataan yang paling tepat tentang gerak yang terjadi adalah ....", "options": {"A": "Kombinasi, karena roda berputar (angular) sementara sepeda bergerak lurus (linier)", "B": "Angular, karena seluruh bagian sepeda berputar mengelilingi satu sumbu", "C": "Linier, karena sepeda bergerak maju sehingga perputaran roda diabaikan", "D": "Kurvilinier, karena bentuk roda melengkung dan membentuk lingkaran"}, "correct": "A"},
+                    {"id": "VIII-PG7", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Yang termasuk gaya internal pada gerak tubuh manusia adalah ....", "options": {"A": "gravitasi bumi", "B": "gesekan sepatu dengan lantai", "C": "hambatan udara", "D": "kontraksi otot"}, "correct": "D"},
+                    {"id": "VIII-PG8", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Pemain futsal berhenti perlahan setelah berlari karena sepatunya bergesekan dengan lantai. Gaya yang paling berperan memperlambat geraknya adalah ....", "options": {"A": "gaya internal berupa kontraksi otot paha", "B": "gaya internal berupa kelenturan tendon", "C": "gaya eksternal berupa gesekan lantai", "D": "gaya eksternal berupa gaya dorong kawan"}, "correct": "C"},
+                    {"id": "VIII-PG9", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Dalam prinsip latihan FITT, huruf I menunjukkan ....", "options": {"A": "lama latihan dalam satu sesi", "B": "jumlah latihan dalam seminggu", "C": "jenis latihan yang dipilih", "D": "tingkat berat atau intensitas latihan"}, "correct": "D"},
+                    {"id": "VIII-PG10", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Dani rutin jogging 20 menit setiap sore. Setelah empat minggu, latihan itu terasa ringan. Agar kebugarannya terus meningkat, tindakan yang sesuai prinsip overload adalah ....", "options": {"A": "mengurangi durasi agar tidak jenuh", "B": "menambah beban latihan sedikit demi sedikit", "C": "mengganti latihan dengan istirahat total", "D": "mempertahankan beban agar tubuh tidak lelah"}, "correct": "B"},
+                    {"id": "VIII-PG11", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Perhatikan data tes lari 12 menit berikut.\n\nSiswa | Pola latihan selama 4 minggu | Jarak minggu ke-1 | Jarak minggu ke-4\nDina | Jogging 3 kali per minggu | 1.800 m | 2.000 m\nEko | Tidak berlatih teratur | 1.800 m | 1.750 m\n(Data contoh untuk latihan soal.) Kesimpulan yang paling sesuai dengan data adalah ....", "options": {"A": "Latihan tidak berpengaruh karena hasil awal keduanya sama", "B": "Eko lebih bugar karena ia tidak mengalami kelelahan", "C": "Latihan teratur meningkatkan daya tahan Dina, sedangkan tanpa latihan hasilnya cenderung turun", "D": "Hasil Dina naik karena bakat bawaan, bukan karena latihan"}, "correct": "C"},
+                    {"id": "VIII-PG12", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Latihan lunges dan push-up terutama meningkatkan komponen kebugaran ....", "options": {"A": "kekuatan dan daya tahan otot", "B": "kelentukan sendi", "C": "daya tahan jantung-paru", "D": "komposisi tubuh"}, "correct": "A"},
+                    {"id": "VIII-PG13", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Guru mengamati siswa melakukan lompat jauh. Awalan cepat dan tolakan kuat, tetapi saat mendarat siswa jatuh ke belakang sehingga jarak lompatan berkurang. Bagian gerak yang paling perlu diperbaiki dan caranya adalah ....", "options": {"A": "awalan, dengan memperpanjang lintasan lari", "B": "pendaratan, dengan menekuk lutut dan mengayunkan lengan ke depan", "C": "tolakan, dengan menambah tinggi lompatan", "D": "sikap awal, dengan berdiri tegak lebih lama"}, "correct": "B"},
+                    {"id": "VIII-PG14", "category": "Bab I — Konsep dan Klasifikasi Gerak", "text": "Urutan tahap keterampilan gerak melempar bola yang benar adalah ....", "options": {"A": "tindak lanjut, persiapan, pelaksanaan", "B": "pelaksanaan, persiapan, tindak lanjut", "C": "persiapan, tindak lanjut, pelaksanaan", "D": "persiapan, pelaksanaan, tindak lanjut"}, "correct": "D"},
+                    {"id": "VIII-PG15", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Gerak benda yang dilempar ke udara dengan lintasan melengkung akibat pengaruh gravitasi disebut gerak ....", "options": {"A": "proyektil", "B": "rotasi", "C": "linier", "D": "osilasi"}, "correct": "A"},
+                    {"id": "VIII-PG16", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Setelah lepas dari tangan, dua gaya eksternal utama yang memengaruhi lintasan proyektil adalah ....", "options": {"A": "gaya otot dan gesekan lantai", "B": "gaya otot dan gaya pegas", "C": "gravitasi dan hambatan udara", "D": "gesekan lantai dan dorongan lawan"}, "correct": "C"},
+                    {"id": "VIII-PG17", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Jika titik lepas dan titik mendarat sama tinggi serta hambatan udara diabaikan, sudut lepas yang menghasilkan jarak terjauh adalah ....", "options": {"A": "15°", "B": "30°", "C": "60°", "D": "45°"}, "correct": "D"},
+                    {"id": "VIII-PG18", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Bola yang dilempar ke atas bergerak makin lambat dan berhenti sesaat di titik tertinggi. Penyebab utamanya adalah ....", "options": {"A": "dorongan dari tangan yang lama-lama habis", "B": "gaya gravitasi yang menarik bola ke bawah", "C": "hambatan udara yang mengarah ke atas", "D": "putaran bola yang makin cepat"}, "correct": "B"},
+                    {"id": "VIII-PG19", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Tiga siswa melempar bola dengan kecepatan awal sama pada lapangan datar. Hambatan udara diabaikan. Berikut hasilnya (dibulatkan dari perhitungan teoretis).\n\nSiswa | Sudut lepas | Jarak lemparan\nP | 20° | 6,6 m\nQ | 45° | 10,2 m\nR | 60° | 8,8 m\nPernyataan yang sesuai dengan data adalah ....", "options": {"A": "Semakin besar sudut lepas, semakin jauh lemparan", "B": "Semakin kecil sudut lepas, semakin jauh lemparan", "C": "Jarak terjauh dicapai pada sudut sedang; sudut terlalu kecil atau terlalu besar memperpendek jarak", "D": "Sudut lepas tidak memengaruhi jarak lemparan"}, "correct": "C"},
+                    {"id": "VIII-PG20", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Bola tenis meja dan bola logam seukuran dilempar dengan kecepatan awal dan sudut yang sama. Bola tenis meja jatuh lebih dekat. Alasan yang paling tepat adalah ....", "options": {"A": "hambatan udara lebih besar memperlambat bola tenis meja karena massanya jauh lebih kecil", "B": "gravitasi menarik bola tenis meja lebih kuat daripada bola logam", "C": "bola logam mendapat dorongan otot yang terus bekerja saat di udara", "D": "bola tenis meja selalu dilempar dengan sudut lepas yang lebih rendah"}, "correct": "A"},
+                    {"id": "VIII-PG21", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Pemain tenis meja memukul bola dengan topspin. Pengaruh topspin pada bola adalah ....", "options": {"A": "bola melayang lebih lama sebelum jatuh", "B": "bola melengkung ke bawah dan jatuh lebih cepat", "C": "bola bergerak lurus tanpa terpengaruh gravitasi", "D": "bola berhenti sesaat di udara"}, "correct": "B"},
+                    {"id": "VIII-PG22", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Rini ingin servis bola voli agar bola turun tajam setelah melewati net. Cara memukul bola yang paling tepat adalah ....", "options": {"A": "memukul bola dari samping agar berbelok ke kanan atau kiri", "B": "memukul bola dari bawah agar bola berputar ke belakang dan melayang lama", "C": "memukul bola tepat di tengah tanpa putaran agar lintasannya lurus", "D": "memukul bagian atas bola agar berputar ke depan dan turun cepat setelah net"}, "correct": "D"},
+                    {"id": "VIII-PG23", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Pesenam berdiri dengan satu kaki dan diam selama lima detik. Jenis keseimbangan yang ia pertahankan adalah ....", "options": {"A": "dinamis, karena tubuh menggunakan otot", "B": "dinamis, karena tubuh berada di atas satu kaki", "C": "statis, karena posisi tubuh dipertahankan tanpa berpindah", "D": "statis, karena tidak ada gaya yang bekerja pada tubuh"}, "correct": "C"},
+                    {"id": "VIII-PG24", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Agar lebih stabil saat menahan dorongan lawan, pemain bertahan sebaiknya ....", "options": {"A": "menekuk lutut dan melebarkan kedua kaki", "B": "berdiri tegak dengan kedua kaki rapat", "C": "berjinjit agar tubuh lebih tinggi", "D": "menumpu berat badan pada satu kaki"}, "correct": "A"},
+                    {"id": "VIII-PG25", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Kiki berdiri dengan kaki selebar bahu dan lutut sedikit ditekuk. Lala berdiri dengan kaki rapat dan badan tegak. Saat keduanya didorong dari samping, Lala lebih mudah terdorong. Penjelasan yang paling tepat adalah ....", "options": {"A": "Bidang tumpu Kiki lebih sempit sehingga tubuhnya terasa lebih ringan", "B": "Pusat massa Lala lebih rendah tetapi kakinya lebih kaku", "C": "Gaya gravitasi pada Lala lebih besar sehingga ia mudah jatuh", "D": "Bidang tumpu Lala lebih sempit dan pusat massanya lebih tinggi sehingga garis gravitasi mudah keluar dari bidang tumpu"}, "correct": "D"},
+                    {"id": "VIII-PG26", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Contoh keseimbangan dinamis adalah ....", "options": {"A": "berdiri tegak saat upacara", "B": "berjalan di atas balok titian", "C": "duduk diam di bangku", "D": "bersandar pada dinding"}, "correct": "B"},
+                    {"id": "VIII-PG27", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Atlet tolak peluru melepas peluru dari ketinggian bahu, lebih tinggi daripada tempat peluru mendarat. Hambatan udara diabaikan. Sudut lepas terbaik menjadi sedikit di bawah 45° karena ....", "options": {"A": "titik lepas lebih tinggi dari tempat mendarat, sehingga sudut sedikit di bawah 45° memberi jarak terbaik", "B": "gravitasi berkurang di ketinggian bahu, sehingga sudut besar tidak lagi diperlukan", "C": "peluru yang berat tidak dipengaruhi gravitasi, sehingga besar sudut tidak penting", "D": "otot atlet terus mendorong peluru di udara, sehingga sudut kecil lebih efektif"}, "correct": "A"},
+                    {"id": "VIII-PG28", "category": "Bab II — Gerak Proyektil dan Keseimbangan", "text": "Agar tubuh seimbang, garis gravitasi harus jatuh di dalam ....", "options": {"A": "titik tumpu terjauh tubuh", "B": "bidang lintasan gerak", "C": "bidang tumpu tubuh", "D": "ruang antara kedua lengan"}, "correct": "C"},
+                    {"id": "VIII-PG29", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Rencana besar yang menyeluruh untuk mencapai tujuan dalam sebuah pertandingan disebut ....", "options": {"A": "taktik", "B": "strategi", "C": "teknik", "D": "formasi"}, "correct": "B"},
+                    {"id": "VIII-PG30", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Tim sepak bola yang sedang unggul memilih mengoper bola di area belakang untuk mengulur waktu menjelang akhir pertandingan. Tindakan ini merupakan contoh ....", "options": {"A": "teknik dasar mengumpan", "B": "evaluasi pertandingan", "C": "pemanasan awal", "D": "taktik permainan"}, "correct": "D"},
+                    {"id": "VIII-PG31", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Yang termasuk teknik, bukan taktik, dalam bola voli adalah ....", "options": {"A": "menyerang area kosong milik lawan", "B": "mengubah formasi saat tim tertinggal", "C": "melakukan passing bawah dengan lengan lurus", "D": "memusatkan blok pada penyerang andalan lawan"}, "correct": "C"},
+                    {"id": "VIII-PG32", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Dalam bola basket, sistem pertahanan di mana setiap pemain menjaga satu pemain lawan disebut pertahanan ....", "options": {"A": "man-to-man", "B": "zona", "C": "pressing", "D": "serangan balik"}, "correct": "A"},
+                    {"id": "VIII-PG33", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Pada pertahanan zona, setiap pemain bertanggung jawab atas ....", "options": {"A": "satu pemain lawan ke mana pun ia pergi", "B": "posisi bola saja", "C": "kegiatan menyerang saja", "D": "area tertentu di lapangan"}, "correct": "D"},
+                    {"id": "VIII-PG34", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Sebuah tim futsal sering kebobolan lewat serangan balik cepat sesaat setelah seluruh pemainnya ikut menyerang. Perubahan taktik yang paling tepat adalah ....", "options": {"A": "semua pemain tetap menyerang agar gol lebih banyak", "B": "menyisakan dua pemain di belakang saat menyerang dan segera turun bertahan ketika bola hilang", "C": "menghindari penguasaan bola agar tidak kehilangan bola", "D": "mengganti semua pemain tanpa melihat penyebab kebobolan"}, "correct": "B"},
+                    {"id": "VIII-PG35", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Pelatih mencatat statistik tim basket sekolah dalam satu pertandingan (data contoh).\n\nJenis tembakan | Percobaan | Berhasil\nJarak jauh | 20 | 4\nDekat ring | 15 | 9\nTaktik yang paling masuk akal untuk pertandingan berikutnya adalah ....", "options": {"A": "lebih banyak serangan ke area dekat ring, karena tingkat keberhasilannya lebih tinggi", "B": "lebih banyak tembakan jarak jauh, karena jumlah percobaannya paling banyak", "C": "menghentikan tembakan dekat ring, karena jumlah percobaannya lebih sedikit", "D": "mempertahankan pola yang sama, karena kedua jenis tembakan sama efektif"}, "correct": "A"},
+                    {"id": "VIII-PG36", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Langkah yang tepat setelah tim menerapkan taktik dalam pertandingan adalah ....", "options": {"A": "langsung mengganti taktik tanpa melihat data", "B": "mencari pemain yang paling bersalah", "C": "mengumpulkan data hasil pertandingan lalu membandingkannya dengan tujuan", "D": "melupakan hasil pertandingan agar tim tidak kecewa"}, "correct": "C"},
+                    {"id": "VIII-PG37", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Strategi penting disusun sebelum pertandingan karena ....", "options": {"A": "menghapus kebutuhan latihan teknik", "B": "menjamin tim pasti memenangkan pertandingan", "C": "membatasi gerak pemain agar tidak kreatif", "D": "mengarahkan kerja sama tim sesuai kekuatan dan kelemahan lawan"}, "correct": "D"},
+                    {"id": "VIII-PG38", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Tim bola voli lawan memiliki penyerang sisi kiri yang hampir selalu melakukan smash. Tim kita memiliki dua pemain blok yang tinggi. Taktik bertahan yang paling tepat adalah ....", "options": {"A": "memusatkan blok pada penyerang sisi kiri dan menempatkan pemain belakang untuk bola yang lolos", "B": "menempatkan seluruh pemain di belakang tanpa blok", "C": "mengabaikan penyerang itu dan menjaga sisi kanan saja", "D": "menyerang terus tanpa memikirkan pertahanan"}, "correct": "A"},
+                    {"id": "VIII-PG39", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Formasi 4-4-2 dalam sepak bola (tidak termasuk penjaga gawang) menunjukkan susunan ....", "options": {"A": "4 penyerang, 4 gelandang, dan 2 bek", "B": "4 bek, 2 gelandang, dan 4 penyerang", "C": "4 bek, 4 gelandang, dan 2 penyerang", "D": "2 bek, 4 gelandang, dan 4 penyerang"}, "correct": "C"},
+                    {"id": "VIII-PG40", "category": "Bab III — Strategi dan Taktik Permainan", "text": "Indikator yang paling tepat untuk menilai keberhasilan taktik menyerang adalah ....", "options": {"A": "jumlah pemain cadangan yang tersedia", "B": "jumlah peluang yang tercipta dan poin yang berhasil dicetak", "C": "banyaknya sorakan penonton selama pertandingan", "D": "lamanya pemanasan sebelum pertandingan"}, "correct": "B"},
+                ],
+                uraian: [
+                    {"id": "VIII-U1", "category": "Uraian — Bab I (Jenis Gerak)", "text": "Sebutkan empat jenis gerak (berdasarkan lintasannya), lalu berikan satu contoh gerakan olahraga untuk masing-masing jenis tersebut.", "minChars": 40},
+                    {"id": "VIII-U2", "category": "Uraian — Bab I (FITT dan Overload)", "text": "Dewi ingin meningkatkan daya tahan jantung-paru selama 6 minggu. Rancanglah program latihan mingguannya dengan menggunakan unsur FITT (frekuensi, intensitas, waktu, jenis). Jelaskan juga cara menerapkan prinsip overload secara bertahap agar latihan tetap aman.", "minChars": 40},
+                    {"id": "VIII-U3", "category": "Uraian — Bab II (Gerak Proyektil)", "text": "Tiga siswa melempar bola dengan kecepatan awal yang sama pada lapangan datar. Siswa X melempar dengan sudut 20°, siswa Y dengan sudut 45°, dan siswa Z dengan sudut 75°.\na. Abaikan hambatan udara. Urutkan siswa dari lemparan terjauh ke terdekat dan jelaskan alasannya.\nb. Jelaskan bagaimana angin kencang yang berlawanan arah lemparan (hambatan udara) dapat mengubah hasil lemparan mereka.", "minChars": 40},
+                    {"id": "VIII-U4", "category": "Uraian — Bab II (Keseimbangan)", "text": "Seorang siswa sering sulit berdiri stabil saat mendarat dari lompatan. Hasil pengamatan: kakinya rapat, lututnya lurus, dan badannya condong ke depan.\na. Jelaskan dua penyebab ketidakstabilannya dengan menggunakan konsep titik pusat massa, bidang tumpu, atau garis gravitasi.\nb. Usulkan perbaikan sikap mendarat dan jelaskan alasan setiap perbaikan.", "minChars": 40},
+                    {"id": "VIII-U5", "category": "Uraian — Bab III (Strategi dan Taktik)", "text": "Tim bola voli kelasmu kalah dua kali berturut-turut. Pelatih mencatat data berikut (data contoh).\n\nAspek permainan | Jumlah percobaan | Hasil\nServis | 25 | 10 gagal (masuk net atau keluar)\nSerangan | 30 | 12 menghasilkan poin\nPenerimaan servis lawan | 28 | 14 diterima dengan baik\na. Tentukan satu aspek yang paling perlu diperbaiki dan berikan alasan berdasarkan data.\nb. Susunlah satu taktik permainan untuk pertandingan berikutnya yang menjawab masalah tersebut.\nc. Tuliskan dua indikator yang akan kamu gunakan untuk mengevaluasi apakah taktik itu berhasil.", "minChars": 40},
+                ]
             }
-        ];
-
-        const DEFAULT_QUESTIONS_URAIAN = [
-            {
-                id: 'U1',
-                category: 'Uraian — Etika & Integritas Digital',
-                text: 'Jelaskan mengapa kejujuran akademik sangat penting dalam pelaksanaan Ujian Berbasis Komputer (CBT), serta sebutkan minimal 2 dampak negatif dari praktik kecurangan bagi perkembangan diri peserta didik!',
-                minChars: 20
-            },
-            {
-                id: 'U2',
-                category: 'Uraian — Literasi Teknologi',
-                text: 'Bagaimana cara kerja integrasi antara formulir daring (seperti Google Form) dengan lembar kerja (Spreadsheet) dalam membantu guru mengolah nilai ujian secara cepat dan akurat? Uraikan pendapat Anda!',
-                minChars: 20
-            },
-            {
-                id: 'U3',
-                category: 'Uraian — Pemecahan Masalah',
-                text: 'Sebuah sekolah ingin mengurangi penggunaan kertas hingga 80% pada ujian semester. Susunlah langkah-langkah strategis yang perlu dipersiapkan agar pelaksanaan CBT berjalan lancar tanpa kendala teknis!',
-                minChars: 20
-            }
-        ];
+        };
 
         /**
          * =====================================================================
@@ -1024,8 +1031,9 @@ function doPost(e) {
             examSection: 'pg',          // 'pg' | 'uraian'
             currentIndexPG: 0,
             currentIndexUraian: 0,
-            questionsPG: [...DEFAULT_QUESTIONS_PG],
-            questionsUraian: [...DEFAULT_QUESTIONS_URAIAN],
+            questionsPG: [...QUESTION_BANKS.VII.pg],
+            questionsUraian: [...QUESTION_BANKS.VII.uraian],
+            questionsLoadedFromGas: false,
             answersPG: {},              // { 'PG1': 'B' }
             answersUraian: {},          // { 'U1': 'Teks jawaban...' }
             flaggedPG: {},              // { 'PG1': true }
@@ -1033,14 +1041,15 @@ function doPost(e) {
             student: {
                 nama: '',
                 kelas: '',
+                kelasKode: '',
                 startTime: null,
                 endTime: null
             },
             config: {
                 gasUrl: '',
-                durationMinutes: 45,
+                durationMinutes: 90,
                 maxChances: 2,
-                sourceLabel: 'Paket Soal Bawaan (Format G-Form)'
+                sourceLabel: 'Paket Soal PJOK Kelas VII & VIII'
             },
             owner: {
                 authenticated: false,
@@ -1068,7 +1077,7 @@ function doPost(e) {
                 nativeGain: null
             },
             timerInterval: null,
-            timeRemainingSec: 45 * 60,
+            timeRemainingSec: 90 * 60,
             records: []
         };
 
@@ -1155,12 +1164,12 @@ function doPost(e) {
 
         /**
          * =====================================================================
-         * 5. ALUR LOGIN (NAMA + KELAS VII/VIII/IX) & UNLOCK AUDIO MOBILE
+         * 5. ALUR LOGIN (NAMA + KELAS VII/VIII) & UNLOCK AUDIO MOBILE
          * =====================================================================
          */
         function selectKelas(kelasVal) {
             document.getElementById('input-kelas').value = kelasVal;
-            ['VII', 'VIII', 'IX'].forEach(k => {
+            ['VII', 'VIII'].forEach(k => {
                 const btn = document.getElementById(`btn-kelas-${k}`);
                 if (!btn) return;
                 if (k === kelasVal) {
@@ -1185,14 +1194,14 @@ function doPost(e) {
                 errBox.classList.remove('hidden');
                 return;
             }
-            if (!['VII', 'VIII', 'IX'].includes(kelas)) {
-                errText.textContent = 'Harap pilih Kelas Anda (VII, VIII, atau IX).';
+            if (!['VII', 'VIII'].includes(kelas)) {
+                errText.textContent = 'Harap pilih Kelas Anda (VII atau VIII).';
                 errBox.classList.remove('hidden');
                 return;
             }
 
             errBox.classList.add('hidden');
-            state.student = { nama, kelas: `Kelas ${kelas}`, startTime: null, endTime: null };
+            state.student = { nama, kelas: `Kelas ${kelas}`, kelasKode: kelas, startTime: null, endTime: null };
 
             // Buka kunci audio pada interaksi pertama di HP
             unlockMobileAlarmAudio();
@@ -1335,6 +1344,13 @@ function doPost(e) {
 
             // Pastikan seluruh mesin audio terbuka kuncinya pada interaksi klik pengguna
             await unlockMobileAlarmAudio();
+
+            // Pilih bank soal sesuai kelas peserta (kecuali soal sudah dimuat dari Google Spreadsheet)
+            if (!state.questionsLoadedFromGas) {
+                const bank = QUESTION_BANKS[state.student.kelasKode] || QUESTION_BANKS.VII;
+                state.questionsPG = [...bank.pg];
+                state.questionsUraian = [...bank.uraian];
+            }
 
             // Reset seluruh data sesi ujian
             state.answersPG = {};
@@ -1851,6 +1867,21 @@ function doPost(e) {
             renderAllIndicators();
         }
 
+        function setQuestionImage(src) {
+            const wrap = document.getElementById('question-image-wrap');
+            const img = document.getElementById('question-image');
+            if (!wrap || !img) return;
+            if (src) {
+                img.src = src;
+                img.alt = 'Ilustrasi soal';
+                wrap.classList.remove('hidden');
+            } else {
+                img.removeAttribute('src');
+                img.alt = 'Ilustrasi soal';
+                wrap.classList.add('hidden');
+            }
+        }
+
         function renderCurrentQuestion() {
             const isPG = state.examSection === 'pg';
 
@@ -1880,6 +1911,7 @@ function doPost(e) {
                 document.getElementById('question-type-badge').textContent = 'Pilihan Ganda';
                 document.getElementById('question-category').textContent = q.category || 'Umum';
                 document.getElementById('question-text').textContent = q.text;
+                setQuestionImage(q.image);
 
                 updateStatusPillAndFlagBtn(!!selected, isFlagged);
 
@@ -1925,6 +1957,7 @@ function doPost(e) {
                 document.getElementById('question-type-badge').textContent = 'Soal Uraian';
                 document.getElementById('question-category').textContent = q.category || 'Uraian';
                 document.getElementById('question-text').textContent = q.text;
+                setQuestionImage(q.image);
 
                 updateStatusPillAndFlagBtn(isAnswered, isFlagged);
 
@@ -2178,7 +2211,7 @@ function doPost(e) {
             const durationSec = Math.max(1, Math.floor((state.student.endTime - state.student.startTime) / 1000));
             const durationStr = `${String(Math.floor(durationSec / 60)).padStart(2, '0')}m ${String(durationSec % 60).padStart(2, '0')}d`;
 
-            // Hitung skor Pilihan Ganda
+            // Hitung skor Pilihan Ganda: 1 jawaban benar = 2 poin (maks. 80)
             let pgBenar = 0, pgSalah = 0, pgKosong = 0;
             state.questionsPG.forEach(q => {
                 const ans = state.answersPG[q.id];
@@ -2187,18 +2220,28 @@ function doPost(e) {
                 else pgSalah++;
             });
 
-            const skorPG = state.questionsPG.length > 0 ? Math.round((pgBenar / state.questionsPG.length) * 100) : 0;
+            const skorPGMaks = state.questionsPG.length * 2;
+            const skorUraianMaks = state.questionsUraian.length * 4;
+            const skorPG = isDisqualified ? 0 : pgBenar * 2;
             const uraianTerjawab = state.questionsUraian.filter(q => (state.answersUraian[q.id] || '').trim().length > 0).length;
 
             // Susun objek rekap untuk Spreadsheet
             const record = {
+                id: `REC-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                 timestamp: new Date().toLocaleString('id-ID'),
                 nama: state.student.nama,
                 kelas: state.student.kelas,
-                skorPG: isDisqualified ? 0 : skorPG,
+                kelasKode: state.student.kelasKode || 'VII',
+                skorPG: skorPG,
+                skorPGMaks: skorPGMaks,
                 pgBenar: isDisqualified ? 0 : pgBenar,
                 pgSalah: isDisqualified ? 0 : pgSalah,
                 pgKosong: isDisqualified ? state.questionsPG.length : pgKosong,
+                skorUraian: null,
+                skorUraianMaks: skorUraianMaks,
+                skorAkhir: null,
+                essayScores: {},
+                graded: false,
                 uraianTerjawab: isDisqualified ? 0 : uraianTerjawab,
                 totalUraian: state.questionsUraian.length,
                 jawabanUraian: isDisqualified ? {} : { ...state.answersUraian },
@@ -2210,11 +2253,7 @@ function doPost(e) {
 
             // Simpan ke Spreadsheet Lokal (localStorage)
             state.records.unshift(record);
-            try {
-                localStorage.setItem('cbt_secure_records', JSON.stringify(state.records));
-            } catch (e) {
-                console.warn('Gagal menyimpan riwayat lokal:', e);
-            }
+            persistRecords();
 
             // Jika terkunci karena kesempatan habis, tampilkan halaman terkunci
             if (isDisqualified) {
@@ -2242,26 +2281,50 @@ function doPost(e) {
         }
 
         function renderResultPage(rec) {
+            const bank = getQuestionBankForRecord(rec);
+            const pgMaks = rec.skorPGMaks || (bank.pg.length * 2) || 80;
+            const uraianMaks = rec.skorUraianMaks || (bank.uraian.length * 4) || 20;
+            const hasFinal = typeof rec.skorAkhir === 'number';
+            const finalScore = hasFinal ? rec.skorAkhir : 0;
+
             document.getElementById('res-student-name').textContent = rec.nama;
+            document.getElementById('res-final-score').textContent = hasFinal ? rec.skorAkhir : '—';
+            document.getElementById('res-final-max').textContent = `/ ${pgMaks + uraianMaks}`;
             document.getElementById('res-pg-score').textContent = rec.skorPG;
+            document.getElementById('res-pg-max').textContent = `/ ${pgMaks}`;
             document.getElementById('res-pg-correct').textContent = rec.pgBenar;
             document.getElementById('res-pg-wrong').textContent = rec.pgSalah;
             document.getElementById('res-pg-empty').textContent = rec.pgKosong;
+            document.getElementById('res-uraian-score').textContent = typeof rec.skorUraian === 'number' ? rec.skorUraian : '—';
+            document.getElementById('res-uraian-max').textContent = `/ ${uraianMaks}`;
             document.getElementById('res-uraian-done').textContent = rec.uraianTerjawab;
             document.getElementById('res-uraian-total').textContent = `/ ${rec.totalUraian} Terjawab`;
             document.getElementById('res-duration').textContent = rec.durasi;
             document.getElementById('res-violations').textContent = `${rec.jumlahPelanggaran} kali`;
             document.getElementById('res-meta-info').textContent = `${rec.kelas} • Selesai: ${rec.timestamp}`;
 
-            // Predikat Nilai
+            // Status koreksi uraian
+            const uraianStatus = document.getElementById('res-uraian-status');
+            if (hasFinal) {
+                uraianStatus.textContent = `Sudah dikoreksi${rec.gradedAt ? ` • ${rec.gradedAt}` : ''}`;
+                uraianStatus.className = 'mt-1 text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg font-medium';
+            } else {
+                uraianStatus.textContent = 'Menunggu koreksi & penilaian guru';
+                uraianStatus.className = 'mt-1 text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg font-medium';
+            }
+
+            // Predikat Nilai Akhir (baru muncul setelah uraian dikoreksi)
             const predEl = document.getElementById('res-predicate');
-            if (rec.skorPG >= 85) {
+            if (!hasFinal) {
+                predEl.textContent = 'Menunggu koreksi uraian';
+                predEl.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700';
+            } else if (finalScore >= 85) {
                 predEl.textContent = 'Sangat Baik (A)';
                 predEl.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700';
-            } else if (rec.skorPG >= 70) {
+            } else if (finalScore >= 70) {
                 predEl.textContent = 'Baik (B)';
                 predEl.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700';
-            } else if (rec.skorPG >= 55) {
+            } else if (finalScore >= 55) {
                 predEl.textContent = 'Cukup (C)';
                 predEl.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700';
             } else {
@@ -2282,25 +2345,36 @@ function doPost(e) {
                 vioEl.className = 'text-rose-600';
             }
 
-            // Progress Bar
-            document.getElementById('res-bar-label').textContent = `${rec.skorPG}%`;
+            // Progress Bar: nilai akhir jika sudah dikoreksi, skor PG jika belum
+            const barValue = hasFinal ? rec.skorAkhir : Math.round((rec.skorPG / pgMaks) * 100);
+            document.getElementById('res-bar-label').textContent = hasFinal
+                ? `${rec.skorAkhir} / ${pgMaks + uraianMaks}`
+                : `${rec.skorPG} / ${pgMaks} (PG)`;
             setTimeout(() => {
-                document.getElementById('res-bar-fill').style.width = `${rec.skorPG}%`;
+                document.getElementById('res-bar-fill').style.width = `${barValue}%`;
             }, 100);
 
-            // Daftar Jawaban Uraian
+            // Daftar Jawaban Uraian (menggunakan bank soal sesuai kelas peserta)
             const uraianList = document.getElementById('res-uraian-list');
-            uraianList.innerHTML = state.questionsUraian.map((q, idx) => {
-                const ans = (rec.jawabanUraian[q.id] || '').trim();
+            const savedAnswers = rec.jawabanUraian || {};
+            uraianList.innerHTML = bank.uraian.map((q, idx) => {
+                const ans = (savedAnswers[q.id] || '').trim();
+                const score = rec.essayScores ? rec.essayScores[q.id] : null;
+                const hasScore = typeof score === 'number';
+                const badgeClass = hasScore
+                    ? 'bg-indigo-100 text-indigo-700'
+                    : (ans ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700');
+                const badgeText = hasScore ? `Nilai ${score}/4` : (ans ? 'Tersimpan' : 'Tidak Dijawab');
                 return `
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-indigo-700">Uraian ${idx + 1}</span>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${ans ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                                ${ans ? 'Tersimpan' : 'Tidak Dijawab'}
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${badgeClass}">
+                                ${badgeText}
                             </span>
                         </div>
-                        <p class="text-xs font-semibold text-slate-700">${escapeHTML(q.text)}</p>
+                        <p class="text-xs font-semibold text-slate-700 whitespace-pre-line">${escapeHTML(q.text)}</p>
+                        ${q.image ? `<img src="${escapeHTML(q.image)}" alt="Ilustrasi soal uraian" class="max-h-52 w-auto max-w-full rounded-xl border border-slate-200 bg-white">` : ''}
                         <p class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200/80 whitespace-pre-wrap">${ans ? escapeHTML(ans) : '(Kosong)'}</p>
                     </div>
                 `;
@@ -2314,6 +2388,125 @@ function doPost(e) {
             } else {
                 vioBox.classList.add('hidden');
             }
+        }
+
+        /**
+         * Menyimpan seluruh rekap hasil ujian ke localStorage perangkat ini.
+         */
+        function persistRecords() {
+            try {
+                localStorage.setItem('cbt_secure_records', JSON.stringify(state.records));
+            } catch (e) {
+                console.warn('Gagal menyimpan riwayat lokal:', e);
+            }
+        }
+
+        /**
+         * Mengambil bank soal yang sesuai dengan kelas pada sebuah rekap.
+         */
+        function getQuestionBankForRecord(rec) {
+            if (!rec) return QUESTION_BANKS.VII;
+            let kode = rec.kelasKode;
+            if (!kode) {
+                const m = String(rec.kelas || '').match(/VIII|VII|IX/);
+                kode = m ? m[0] : 'VII';
+            }
+            return QUESTION_BANKS[kode] || QUESTION_BANKS.VII;
+        }
+
+        let gradingRecordIndex = null;
+
+        /**
+         * Membuka modal koreksi nilai uraian untuk satu rekap peserta (khusus pemilik).
+         */
+        function openGradingModal(index) {
+            if (!state.owner.authenticated) return;
+            const rec = state.records[index];
+            if (!rec) return;
+
+            gradingRecordIndex = index;
+            const bank = getQuestionBankForRecord(rec);
+            document.getElementById('grading-student-info').textContent = `${rec.nama} • ${rec.kelas} • ${rec.timestamp}`;
+            document.getElementById('grading-pg-score').textContent = rec.skorPG;
+
+            const list = document.getElementById('grading-list');
+            const savedAnswers = rec.jawabanUraian || {};
+            list.innerHTML = bank.uraian.map((q, idx) => {
+                const ans = (savedAnswers[q.id] || '').trim();
+                const score = rec.essayScores ? rec.essayScores[q.id] : '';
+                const scoreVal = typeof score === 'number' ? score : '';
+                return `
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-indigo-700">Uraian ${idx + 1} <span class="font-medium text-slate-400">(maks. 4 poin)</span></span>
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                                Skor
+                                <input type="number" min="0" max="4" step="1" inputmode="numeric"
+                                    id="grade-${q.id}" value="${scoreVal}" oninput="updateGradingTotal()"
+                                    class="w-16 px-2 py-1.5 rounded-lg border-2 border-slate-200 focus:border-indigo-500 outline-none text-center font-extrabold text-sm select-text">
+                            </label>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-700 whitespace-pre-line">${escapeHTML(q.text)}</p>
+                        ${q.image ? `<img src="${escapeHTML(q.image)}" alt="Ilustrasi soal uraian" class="max-h-52 w-auto max-w-full rounded-xl border border-slate-200 bg-white">` : ''}
+                        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/80 whitespace-pre-wrap">${ans ? escapeHTML(ans) : '(Tidak dijawab)'}</p>
+                    </div>
+                `;
+            }).join('');
+
+            updateGradingTotal();
+            openModal('modal-grading');
+        }
+
+        /**
+         * Menghitung total skor uraian dan nilai akhir secara langsung saat input berubah.
+         */
+        function updateGradingTotal() {
+            const rec = state.records[gradingRecordIndex];
+            if (!rec) return;
+            const bank = getQuestionBankForRecord(rec);
+            let total = 0;
+            bank.uraian.forEach(q => {
+                const el = document.getElementById(`grade-${q.id}`);
+                let v = parseInt(el ? el.value : '', 10);
+                if (isNaN(v)) v = 0;
+                v = Math.max(0, Math.min(4, v));
+                total += v;
+            });
+            const isDq = String(rec.status || '').includes('DISKUALIFIKASI');
+            document.getElementById('grading-essay-total').textContent = total;
+            document.getElementById('grading-final-score').textContent = isDq ? 0 : (rec.skorPG + total);
+        }
+
+        /**
+         * Menyimpan skor uraian 0–4 per butir lalu menghitung nilai akhir 100/100.
+         */
+        function saveEssayGrades() {
+            if (!state.owner.authenticated) return;
+            const rec = state.records[gradingRecordIndex];
+            if (!rec) return;
+
+            const bank = getQuestionBankForRecord(rec);
+            const scores = {};
+            let total = 0;
+            bank.uraian.forEach(q => {
+                const el = document.getElementById(`grade-${q.id}`);
+                let v = parseInt(el ? el.value : '', 10);
+                if (isNaN(v)) v = 0;
+                v = Math.max(0, Math.min(4, v));
+                scores[q.id] = v;
+                total += v;
+            });
+
+            const isDq = String(rec.status || '').includes('DISKUALIFIKASI');
+            rec.essayScores = scores;
+            rec.skorUraian = total;
+            rec.skorAkhir = isDq ? 0 : (rec.skorPG + total);
+            rec.graded = true;
+            rec.gradedAt = new Date().toLocaleString('id-ID');
+            persistRecords();
+            closeModal('modal-grading');
+            renderOwnerSpreadsheetTable();
+            showAdminFeedback(`Nilai uraian ${rec.nama} disimpan. Nilai akhir: ${rec.skorAkhir}/100.`, true);
         }
 
         /**
@@ -2512,7 +2705,7 @@ function doPost(e) {
         function saveAdminConfig() {
             if (!state.owner.authenticated) return;
             const url = document.getElementById('input-gas-url').value.trim();
-            const dur = Math.max(5, Math.min(180, parseInt(document.getElementById('input-cfg-duration').value, 10) || 45));
+            const dur = Math.max(5, Math.min(180, parseInt(document.getElementById('input-cfg-duration').value, 10) || 90));
             const chances = Math.max(1, Math.min(5, parseInt(document.getElementById('input-cfg-chances').value, 10) || 2));
 
             state.config.gasUrl = url;
@@ -2547,6 +2740,7 @@ function doPost(e) {
                     if (Array.isArray(data.uraian) && data.uraian.length > 0) {
                         state.questionsUraian = data.uraian;
                     }
+                    state.questionsLoadedFromGas = true;
                     state.config.gasUrl = url;
                     state.config.sourceLabel = 'Google Spreadsheet Live';
                     saveAdminConfig();
@@ -2600,31 +2794,52 @@ function doPost(e) {
             if (state.records.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="8" class="p-8 text-center text-slate-400">
+                        <td colspan="9" class="p-8 text-center text-slate-400">
                             Belum ada data peserta yang menyelesaikan ujian.
                         </td>
                     </tr>
                 `;
             } else {
-                tbody.innerHTML = state.records.map(r => `
-                    <tr class="hover:bg-slate-50">
+                tbody.innerHTML = state.records.map((r, idx) => {
+                    const bank = getQuestionBankForRecord(r);
+                    const pgMaks = r.skorPGMaks || (bank.pg.length * 2) || 80;
+                    const uraianMaks = r.skorUraianMaks || (bank.uraian.length * 4) || 20;
+                    const isDq = String(r.status || '').includes('DISKUALIFIKASI');
+                    const hasEssay = typeof r.skorUraian === 'number';
+                    const hasFinal = typeof r.skorAkhir === 'number';
+                    return `
+                    <tr class="hover:bg-slate-50 align-top">
                         <td class="p-3 whitespace-nowrap text-slate-500">${escapeHTML(r.timestamp)}</td>
                         <td class="p-3 font-bold text-slate-800">${escapeHTML(r.nama)}</td>
-                        <td class="p-3 text-slate-600">${escapeHTML(r.kelas)}</td>
-                        <td class="p-3 font-extrabold text-indigo-600">${r.skorPG}</td>
+                        <td class="p-3 text-slate-600 whitespace-nowrap">${escapeHTML(r.kelas)}</td>
                         <td class="p-3 whitespace-nowrap">
-                            <span class="text-emerald-600 font-bold">${r.pgBenar}B</span> /
-                            <span class="text-rose-600 font-bold">${r.pgSalah}S</span>
+                            <span class="font-extrabold text-indigo-600">${r.skorPG} / ${pgMaks}</span><br>
+                            <span class="text-[10px] text-slate-500">${r.pgBenar}B / ${r.pgSalah}S / ${r.pgKosong}K</span>
                         </td>
-                        <td class="p-3">${r.uraianTerjawab}/${r.totalUraian}</td>
+                        <td class="p-3 whitespace-nowrap">
+                            <span class="font-bold ${hasEssay ? 'text-indigo-600' : 'text-slate-400'}">${hasEssay ? `${r.skorUraian} / ${uraianMaks}` : `— / ${uraianMaks}`}</span><br>
+                            <span class="text-[10px] text-slate-500">${r.uraianTerjawab}/${r.totalUraian} terjawab</span>
+                        </td>
+                        <td class="p-3 whitespace-nowrap">
+                            <span class="font-extrabold ${hasFinal ? 'text-emerald-600' : 'text-slate-400'}">${hasFinal ? `${r.skorAkhir} / 100` : '—'}</span>
+                        </td>
                         <td class="p-3 font-bold ${r.jumlahPelanggaran > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahPelanggaran}x</td>
                         <td class="p-3">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${r.status.includes('DISKUALIFIKASI') ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isDq ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
                                 ${escapeHTML(r.status)}
                             </span>
+                            ${r.graded ? '<br><span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700">Sudah dikoreksi</span>' : ''}
+                        </td>
+                        <td class="p-3 whitespace-nowrap">
+                            ${isDq ? '<span class="text-slate-400">—</span>' : `
+                                <button type="button" onclick="openGradingModal(${idx})" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold transition">
+                                    ${r.graded ? 'Edit Nilai' : 'Koreksi'}
+                                </button>
+                            `}
                         </td>
                     </tr>
-                `).join('');
+                `;
+                }).join('');
             }
         }
 
@@ -2654,14 +2869,23 @@ function doPost(e) {
                 return;
             }
 
-            const headers = ['Waktu', 'Nama', 'Kelas', 'Skor PG', 'PG Benar', 'PG Salah', 'PG Kosong', 'Uraian Terjawab', 'Durasi', 'Pelanggaran', 'Status', 'Jawaban Uraian'];
-            const rows = state.records.map(r => [
-                r.timestamp, r.nama, r.kelas, r.skorPG,
-                r.pgBenar, r.pgSalah, r.pgKosong,
-                `${r.uraianTerjawab}/${r.totalUraian}`, r.durasi,
-                r.jumlahPelanggaran, r.status,
-                JSON.stringify(r.jawabanUraian || {})
-            ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','));
+            const headers = ['Waktu', 'Nama', 'Kelas', 'Skor PG', 'PG Maks', 'PG Benar', 'PG Salah', 'PG Kosong', 'Skor Uraian', 'Uraian Maks', 'Nilai Akhir', 'Uraian Terjawab', 'Durasi', 'Pelanggaran', 'Status', 'Sudah Dikoreksi', 'Jawaban Uraian'];
+            const rows = state.records.map(r => {
+                const bank = getQuestionBankForRecord(r);
+                const pgMaks = r.skorPGMaks || (bank.pg.length * 2) || 80;
+                const uraianMaks = r.skorUraianMaks || (bank.uraian.length * 4) || 20;
+                return [
+                    r.timestamp, r.nama, r.kelas, r.skorPG, pgMaks,
+                    r.pgBenar, r.pgSalah, r.pgKosong,
+                    typeof r.skorUraian === 'number' ? r.skorUraian : '',
+                    uraianMaks,
+                    typeof r.skorAkhir === 'number' ? r.skorAkhir : '',
+                    `${r.uraianTerjawab}/${r.totalUraian}`, r.durasi,
+                    r.jumlahPelanggaran, r.status,
+                    r.graded ? 'Ya' : 'Belum',
+                    JSON.stringify(r.jawabanUraian || {})
+                ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',');
+            });
 
             const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
