@@ -52,7 +52,8 @@ Hasil ujian **wajib** tersimpan online. Aplikasi tidak memakai penyimpanan lokal
 1. Buka **Panel Pemilik** (PIN awal: `202699`).
 2. Tempel URL `/exec` ke kolom **URL Web App Google Apps Script**, lalu klik **Simpan Pengaturan**.
 3. Klik **Tes Koneksi Spreadsheet** untuk memastikan koneksi berhasil.
-4. Klik **Salin Tautan** pada bagian **Tautan Ujian untuk Siswa**, lalu bagikan tautan tersebut ke seluruh siswa.
+4. **Disarankan:** isi `OWNER_KEY` di bagian atas kode Apps Script dengan kunci rahasia, deploy ulang, lalu masukkan kunci yang sama di kolom **Kunci Pemilik Spreadsheet**. Kunci ini melindungi data hasil dan koreksi nilai dari siswa yang mengetahui URL Web App. Jika `OWNER_KEY` kosong, data hasil dapat dibaca oleh siapa pun yang memiliki URL tersebut.
+5. Klik **Salin Tautan** pada bagian **Tautan Ujian untuk Siswa**, lalu bagikan tautan tersebut ke seluruh siswa.
 
 Tautan siswa berbentuk:
 
