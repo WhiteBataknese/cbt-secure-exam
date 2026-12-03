@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="no-referrer">
     <title>CBT Secure Exam — Sistem Ujian Berbasis Komputer</title>
     
     <!-- Memuat Google Font: Inter -->
@@ -326,13 +327,14 @@
                     <span class="text-xs font-bold uppercase tracking-widest text-emerald-100">Tahap 4 dari 4 • Ujian Selesai</span>
                     <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Terima Kasih, <span id="res-student-name">Peserta</span>!</h1>
                     <p class="text-sm sm:text-base text-emerald-50 mt-2 max-w-xl mx-auto">
-                        Jawaban Pilihan Ganda dan Uraian Anda telah selesai dikerjakan dan terekam dengan aman ke dalam sistem penilaian.
+                        Jawaban Pilihan Ganda dan Uraian Anda telah selesai dikerjakan dan sedang dikirim ke Google Spreadsheet.
                     </p>
 
                     <!-- Status Perekaman Jawaban (Umum, Tanpa Info Sumber/Spreadsheet) -->
-                    <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm font-semibold">
+                    <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm font-semibold">
                         <span id="res-sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
-                        <span id="res-sync-text">Jawaban berhasil direkam oleh sistem</span>
+                        <span id="res-sync-text">Menyimpan jawaban ke Google Spreadsheet...</span>
+                        <button type="button" id="res-sync-retry" onclick="retrySubmitOnline()" class="hidden underline decoration-white/60 underline-offset-2 font-bold">Coba lagi</button>
                     </div>
                 </div>
 
@@ -395,7 +397,7 @@
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
                             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Rekap Tersimpan ke Pengawas
+                            Rekap Online ke Spreadsheet
                         </span>
                     </div>
 
@@ -501,6 +503,9 @@
                 <p>• Jika pindah aplikasi, split layar, atau membuka jendela mengambang: <strong>ALARM &amp; GETAR AKTIF</strong>, <strong>1 KESEMPATAN TERBAKAR</strong>, dan <strong>SEMUA JAWABAN DIHAPUS</strong>.</p>
                 <p>• Aktifkan <em>Mode Jangan Ganggu (DND)</em> agar notifikasi HP tidak muncul.</p>
             </div>
+            <p id="start-pact-error" class="hidden p-3 rounded-xl bg-rose-100 border border-rose-300 text-xs font-semibold text-rose-800">
+                Sistem penyimpanan online belum dikonfigurasi oleh pengawas. Hubungi pengawas sebelum memulai ujian.
+            </p>
             <!-- Tombol Uji Alarm Cepat di HP Siswa -->
             <button type="button" onclick="testAlarmBriefly()" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
@@ -671,7 +676,7 @@
                     <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <span class="block font-bold text-indigo-900" id="owner-source-label">Sumber: Paket Soal Bawaan</span>
-                            <span class="text-indigo-700" id="owner-sync-label">Spreadsheet: Mode Simulasi Lokal</span>
+                            <span class="text-indigo-700" id="owner-sync-label">Spreadsheet: Belum terhubung</span>
                         </div>
                         <span class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 font-bold border border-indigo-200">Tersembunyi dari Siswa</span>
                     </div>
@@ -686,8 +691,24 @@
                         </div>
                         <input type="password" id="input-gas-url" autocomplete="off" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-xs select-text">
                         <p class="text-xs text-slate-500">
-                            URL ini tidak pernah ditampilkan di layar siswa. Jika diisi, soal ditarik dari Google Sheet (sumber G-Form) dan nilai terkirim langsung ke Spreadsheet Anda.
+                            URL ini tidak pernah ditampilkan di layar siswa. Jika diisi, semua jawaban dan hasil ujian dikirim langsung ke Google Spreadsheet melalui Apps Script, dan data hasil dapat dimuat kembali di tab Data Spreadsheet.
                         </p>
+                    </div>
+
+                    <!-- Tautan Ujian yang Dibagikan ke Siswa -->
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="font-bold text-emerald-900 text-xs">Tautan Ujian untuk Siswa</p>
+                                <p class="text-[11px] text-emerald-800 leading-relaxed">
+                                    Setelah URL disimpan, bagikan tautan ini ke siswa. Tautan membawa alamat server penyimpanan agar semua jawaban masuk ke Spreadsheet yang sama tanpa perlu mengatur URL di HP masing-masing.
+                                </p>
+                            </div>
+                            <button type="button" onclick="copyStudentLink()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                                Salin Tautan
+                            </button>
+                        </div>
+                        <input type="text" id="input-student-link" readonly placeholder="Simpan URL Web App terlebih dahulu untuk membuat tautan" class="w-full px-3 py-2 rounded-lg border border-emerald-200 bg-white text-[11px] text-emerald-900 select-all outline-none">
                     </div>
 
                     <!-- Pengaturan Keamanan & Durasi -->
@@ -706,6 +727,9 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="saveAdminConfig()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
                             Simpan Pengaturan
+                        </button>
+                        <button type="button" onclick="testSpreadsheetConnection()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                            Tes Koneksi Spreadsheet
                         </button>
                         <button type="button" onclick="fetchQuestionsFromGAS()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                             Muat Soal dari Google Sheet Sekarang
@@ -738,25 +762,16 @@
                 <div id="owner-panel-sheet" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h4 class="font-bold text-slate-900 text-sm">Rekap Data Spreadsheet Lokal</h4>
-                            <p class="text-xs text-slate-500">Hanya dapat dilihat dan diekspor oleh pemilik setelah verifikasi PIN.</p>
+                            <h4 class="font-bold text-slate-900 text-sm">Rekap Data Spreadsheet Online</h4>
+                            <p class="text-xs text-slate-500">Data diambil langsung dari Google Spreadsheet. Hanya dapat dilihat dan diekspor oleh pemilik setelah verifikasi PIN.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="loadOnlineRecordsWithFeedback()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                                Muat Ulang
+                            </button>
                             <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                                 Unduh .CSV
                             </button>
-                            <button type="button" id="btn-ask-clear-records" onclick="toggleClearRecordsConfirm(true)" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
-                                Bersihkan Data
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Konfirmasi Inline Hapus Data (Tanpa confirm() bawaan browser) -->
-                    <div id="box-clear-records-confirm" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span class="font-bold text-rose-800">Hapus seluruh rekap lokal di perangkat ini secara permanen?</span>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="toggleClearRecordsConfirm(false)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold">Batal</button>
-                            <button type="button" onclick="confirmClearLocalRecords()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Ya, Hapus Semua</button>
                         </div>
                     </div>
 
@@ -968,58 +983,268 @@
          * =====================================================================
          */
         const GAS_SCRIPT_TEMPLATE = `// Tempel kode ini di Google Spreadsheet -> Ekstensi -> Apps Script
-// Sheet 1 bernama "Soal" (Kolom: Tipe[PG/URAIAN], ID, Kategori, Pertanyaan, A, B, C, D, Kunci)
-// Sheet 2 bernama "Hasil" (Otomatis dibuat jika belum ada)
+// Deploy sebagai Aplikasi Web:
+//   Execute as: Me
+//   Who has access: Anyone
+// Sheet "Soal" opsional. Sheet "Hasil" dibuat otomatis untuk menyimpan jawaban.
+
+var RESULT_SHEET = 'Hasil';
+var RESULT_HEADERS = [
+  'ID', 'Waktu', 'Nama', 'Kelas', 'Kelas Kode',
+  'Skor PG', 'PG Maks', 'PG Benar', 'PG Salah', 'PG Kosong', 'Jawaban PG (JSON)',
+  'Skor Uraian', 'Uraian Maks', 'Nilai Akhir', 'Status Koreksi', 'Skor Per Uraian (JSON)',
+  'Uraian Terjawab', 'Total Uraian', 'Jawaban Uraian (JSON)',
+  'Durasi', 'Pelanggaran', 'Status', 'Log Pelanggaran', 'Waktu Koreksi'
+];
+
+function jsonOut(obj, callback) {
+  if (callback) {
+    var safeCallback = String(callback).replace(/[^A-Za-z0-9_$]/g, '');
+    return ContentService.createTextOutput(safeCallback + '(' + JSON.stringify(obj) + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function parseJson(value, fallback) {
+  if (!value) return fallback;
+  try { return JSON.parse(value); } catch (err) { return fallback; }
+}
+
+function toText(value) {
+  if (value instanceof Date) {
+    return Utilities.formatDate(value, Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss');
+  }
+  if (value === null || value === undefined) return '';
+  return String(value);
+}
+
+function safeText(value) {
+  var text = toText(value);
+  if (/^[=+@-]/.test(text)) return "'" + text;
+  return text;
+}
+
+function toNumberOrNull(value) {
+  if (value === null || value === undefined || value === '') return null;
+  var n = Number(value);
+  return isNaN(n) ? null : n;
+}
+
+function ensureResultSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(RESULT_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(RESULT_SHEET);
+  }
+
+  var firstCell = sheet.getLastRow() > 0 ? String(sheet.getRange(1, 1).getValue()) : '';
+  if (firstCell !== 'ID') {
+    if (sheet.getLastRow() > 0 || sheet.getLastColumn() > 0) {
+      var oldName = 'Hasil_Lama_' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd_HHmmss');
+      sheet.setName(oldName);
+      sheet = ss.insertSheet(RESULT_SHEET);
+    }
+    sheet.getRange(1, 1, 1, RESULT_HEADERS.length).setValues([RESULT_HEADERS]);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, RESULT_HEADERS.length).setFontWeight('bold').setBackground('#e8eaf6');
+  } else {
+    var lastCol = Math.max(sheet.getLastColumn(), RESULT_HEADERS.length);
+    var current = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+    var changed = false;
+    for (var i = 0; i < RESULT_HEADERS.length; i++) {
+      if (current.indexOf(RESULT_HEADERS[i]) === -1) {
+        current.push(RESULT_HEADERS[i]);
+        changed = true;
+      }
+    }
+    if (changed) {
+      sheet.getRange(1, 1, 1, current.length).setValues([current]);
+    }
+  }
+  return sheet;
+}
+
+function readResults() {
+  var sheet = ensureResultSheet();
+  var values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  var headers = values[0].map(function (h) { return String(h); });
+  var rows = [];
+  for (var r = 1; r < values.length; r++) {
+    var row = values[r];
+    if (!row[0]) continue;
+    var obj = {};
+    for (var c = 0; c < headers.length; c++) {
+      obj[headers[c]] = row[c];
+    }
+    rows.push({
+      id: toText(obj['ID']),
+      timestamp: toText(obj['Waktu']),
+      nama: toText(obj['Nama']),
+      kelas: toText(obj['Kelas']),
+      kelasKode: toText(obj['Kelas Kode']),
+      skorPG: toNumberOrNull(obj['Skor PG']) || 0,
+      skorPGMaks: toNumberOrNull(obj['PG Maks']) || 80,
+      pgBenar: toNumberOrNull(obj['PG Benar']) || 0,
+      pgSalah: toNumberOrNull(obj['PG Salah']) || 0,
+      pgKosong: toNumberOrNull(obj['PG Kosong']) || 0,
+      jawabanPG: parseJson(obj['Jawaban PG (JSON)'], {}),
+      skorUraian: toNumberOrNull(obj['Skor Uraian']),
+      skorUraianMaks: toNumberOrNull(obj['Uraian Maks']) || 20,
+      skorAkhir: toNumberOrNull(obj['Nilai Akhir']),
+      graded: toText(obj['Status Koreksi']).toLowerCase().indexOf('sudah') !== -1,
+      essayScores: parseJson(obj['Skor Per Uraian (JSON)'], {}),
+      uraianTerjawab: toNumberOrNull(obj['Uraian Terjawab']) || 0,
+      totalUraian: toNumberOrNull(obj['Total Uraian']) || 0,
+      jawabanUraian: parseJson(obj['Jawaban Uraian (JSON)'], {}),
+      durasi: toText(obj['Durasi']),
+      jumlahPelanggaran: toNumberOrNull(obj['Pelanggaran']) || 0,
+      status: toText(obj['Status']),
+      logPelanggaran: toText(obj['Log Pelanggaran']).split(' | ').filter(function (s) { return s; }),
+      gradedAt: toText(obj['Waktu Koreksi'])
+    });
+  }
+  return rows;
+}
+
+function appendResult(data) {
+  var sheet = ensureResultSheet();
+  var id = toText(data.id);
+  if (!id) return { status: 'error', message: 'ID hasil tidak ditemukan.' };
+
+  if (sheet.getLastRow() > 1) {
+    var ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < ids.length; i++) {
+      if (toText(ids[i][0]) === id) {
+        return { status: 'success', id: id, duplicate: true };
+      }
+    }
+  }
+
+  sheet.appendRow([
+    id,
+    safeText(data.timestamp),
+    safeText(data.nama),
+    safeText(data.kelas),
+    safeText(data.kelasKode),
+    toNumberOrNull(data.skorPG) || 0,
+    toNumberOrNull(data.skorPGMaks) || 80,
+    toNumberOrNull(data.pgBenar) || 0,
+    toNumberOrNull(data.pgSalah) || 0,
+    toNumberOrNull(data.pgKosong) || 0,
+    JSON.stringify(data.jawabanPG || {}),
+    data.skorUraian === null || data.skorUraian === undefined ? '' : data.skorUraian,
+    toNumberOrNull(data.skorUraianMaks) || 20,
+    data.skorAkhir === null || data.skorAkhir === undefined ? '' : data.skorAkhir,
+    data.graded ? 'Sudah' : 'Belum',
+    JSON.stringify(data.essayScores || {}),
+    toNumberOrNull(data.uraianTerjawab) || 0,
+    toNumberOrNull(data.totalUraian) || 0,
+    JSON.stringify(data.jawabanUraian || {}),
+    safeText(data.durasi),
+    toNumberOrNull(data.jumlahPelanggaran) || 0,
+    safeText(data.status),
+    safeText((data.logPelanggaran || []).join(' | ')),
+    safeText(data.gradedAt)
+  ]);
+  return { status: 'success', id: id };
+}
+
+function gradeResult(data) {
+  var sheet = ensureResultSheet();
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function (h) { return String(h); });
+  var idCol = headers.indexOf('ID') + 1;
+  if (!idCol || !data.id) return { status: 'error', message: 'ID hasil tidak ditemukan.' };
+
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return { status: 'error', message: 'Belum ada data peserta.' };
+  var values = sheet.getRange(2, idCol, lastRow - 1, 1).getValues();
+  var rowIndex = -1;
+  for (var i = 0; i < values.length; i++) {
+    if (toText(values[i][0]) === toText(data.id)) { rowIndex = i + 2; break; }
+  }
+  if (rowIndex < 0) return { status: 'error', message: 'Data peserta tidak ditemukan di Spreadsheet.' };
+
+  var updates = {
+    'Skor Uraian': toNumberOrNull(data.skorUraian) || 0,
+    'Nilai Akhir': toNumberOrNull(data.skorAkhir) || 0,
+    'Status Koreksi': data.graded ? 'Sudah' : 'Belum',
+    'Skor Per Uraian (JSON)': JSON.stringify(data.essayScores || {}),
+    'Waktu Koreksi': safeText(data.gradedAt)
+  };
+  Object.keys(updates).forEach(function (header) {
+    var col = headers.indexOf(header) + 1;
+    if (col > 0) sheet.getRange(rowIndex, col).setValue(updates[header]);
+  });
+  return { status: 'success', id: data.id };
+}
 
 function doGet(e) {
+  var params = e && e.parameter ? e.parameter : {};
+  var callback = params.callback || '';
+  var action = params.action || 'questions';
+
+  if (action === 'ping') {
+    ensureResultSheet();
+    return jsonOut({
+      status: 'ok',
+      message: 'Spreadsheet siap menerima data.',
+      sheet: RESULT_SHEET,
+      spreadsheet: SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    }, callback);
+  }
+  if (action === 'results') {
+    return jsonOut({ status: 'ok', records: readResults() }, callback);
+  }
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("Soal");
+  var sheet = ss.getSheetByName('Soal');
   if (!sheet) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Sheet 'Soal' tidak ditemukan" }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonOut({
+      status: 'error',
+      message: 'Sheet Soal tidak ditemukan. Bank soal bawaan aplikasi tetap digunakan.'
+    }, callback);
   }
   var rows = sheet.getDataRange().getValues();
   var pg = [], uraian = [];
   for (var i = 1; i < rows.length; i++) {
     var r = rows[i];
-    if (String(r[0]).toUpperCase() === "PG") {
+    if (String(r[0]).toUpperCase() === 'PG') {
       pg.push({
-        id: r[1] || ("PG" + i),
-        category: r[2] || "Umum",
+        id: r[1] || ('PG' + i),
+        category: r[2] || 'Umum',
         text: r[3],
         options: { A: r[4], B: r[5], C: r[6], D: r[7] },
         correct: String(r[8]).toUpperCase().trim()
       });
-    } else if (String(r[0]).toUpperCase() === "URAIAN") {
+    } else if (String(r[0]).toUpperCase() === 'URAIAN') {
       uraian.push({
-        id: r[1] || ("U" + i),
-        category: r[2] || "Uraian",
+        id: r[1] || ('U' + i),
+        category: r[2] || 'Uraian',
         text: r[3],
         minChars: 40
       });
     }
   }
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok", pg: pg, uraian: uraian }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return jsonOut({ status: 'ok', pg: pg, uraian: uraian }, callback);
 }
 
 function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("Hasil") || ss.insertSheet("Hasil");
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Waktu", "Nama", "Kelas", "Skor PG", "Benar", "Salah", "Kosong", "Uraian Terjawab", "Jawaban Uraian (JSON)", "Durasi", "Jumlah Pelanggaran", "Status", "Log Pelanggaran"]);
+  var data = {};
+  try {
+    data = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return jsonOut({ status: 'error', message: 'Payload tidak valid.' });
   }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.timestamp, data.nama, data.kelas,
-    data.skorPG, data.pgBenar, data.pgSalah, data.pgKosong,
-    data.uraianTerjawab, JSON.stringify(data.jawabanUraian),
-    data.durasi, data.jumlahPelanggaran, data.status,
-    (data.logPelanggaran || []).join(" | ")
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
+
+  var action = data.action || 'submit';
+  if (action === 'submit') return jsonOut(appendResult(data));
+  if (action === 'grade') return jsonOut(gradeResult(data));
+  return jsonOut({ status: 'error', message: 'Aksi tidak dikenal.' });
+}
+`;
 
         /**
          * =====================================================================
@@ -1079,7 +1304,10 @@ function doPost(e) {
             },
             timerInterval: null,
             timeRemainingSec: 120 * 60,
-            records: []
+            records: [],
+            recordsLoaded: false,
+            onlineLoading: false,
+            lastRecord: null
         };
 
         /**
@@ -1117,7 +1345,76 @@ function doPost(e) {
         }
 
         /**
-         * Memuat pengaturan admin dan data spreadsheet lokal dari localStorage dengan aman.
+         * Memeriksa apakah URL merupakan endpoint Web App Google Apps Script yang sah.
+         */
+        function isValidGasUrl(url) {
+            try {
+                const u = new URL(url);
+                return u.protocol === 'https:' &&
+                    (u.hostname === 'script.google.com' || u.hostname === 'script.googleusercontent.com') &&
+                    u.pathname.indexOf('/macros/') !== -1;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        /**
+         * Membuat tautan ujian yang membawa URL penyimpanan agar dapat dipakai di HP siswa.
+         */
+        function buildStudentLink() {
+            if (!isValidGasUrl(state.config.gasUrl || '')) return '';
+            const base = location.href.split(/[?#]/)[0];
+            return base +
+                '?gas=' + encodeURIComponent(state.config.gasUrl) +
+                '&dur=' + encodeURIComponent(state.config.durationMinutes) +
+                '&ch=' + encodeURIComponent(state.config.maxChances);
+        }
+
+        function updateStudentLinkUI() {
+            const input = document.getElementById('input-student-link');
+            if (!input) return;
+            input.value = buildStudentLink();
+        }
+
+        /**
+         * Mengambil URL Web App dari parameter ?gas=... pada tautan siswa,
+         * menyimpannya, lalu menghapus parameter tersebut dari address bar.
+         */
+        function applyGasUrlFromQuery() {
+            const params = new URLSearchParams(location.search);
+            const gasParam = params.get('gas');
+            if (!gasParam) return;
+
+            if (isValidGasUrl(gasParam)) {
+                state.config.gasUrl = gasParam;
+                state.config.configVersion = 2;
+
+                const durParam = parseInt(params.get('dur'), 10);
+                if (!isNaN(durParam) && durParam >= 5 && durParam <= 180) {
+                    state.config.durationMinutes = durParam;
+                }
+                const chParam = parseInt(params.get('ch'), 10);
+                if (!isNaN(chParam) && chParam >= 1 && chParam <= 5) {
+                    state.config.maxChances = chParam;
+                }
+
+                try {
+                    localStorage.setItem('cbt_secure_config', JSON.stringify(state.config));
+                } catch (e) {}
+            }
+
+            params.delete('gas');
+            params.delete('dur');
+            params.delete('ch');
+            const clean = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+            try {
+                history.replaceState(null, '', clean);
+            } catch (e) {}
+        }
+
+        /**
+         * Memuat pengaturan admin dari localStorage dengan aman.
+         * Data hasil ujian tidak disimpan di localStorage; sumbernya adalah Google Spreadsheet.
          */
         function loadSavedConfigAndRecords() {
             state.owner.pinHash = DEFAULT_OWNER_PIN_HASH;
@@ -1135,10 +1432,6 @@ function doPost(e) {
                         } catch (e) {}
                     }
                 }
-                const savedRecords = localStorage.getItem('cbt_secure_records');
-                if (savedRecords) {
-                    state.records = JSON.parse(savedRecords);
-                }
                 const savedPinHash = localStorage.getItem('cbt_owner_pin_hash');
                 if (savedPinHash) {
                     state.owner.pinHash = savedPinHash;
@@ -1147,10 +1440,20 @@ function doPost(e) {
                 console.warn('Gagal membaca localStorage:', err);
             }
 
+            // Tautan siswa (?gas=...) mengesampingkan pengaturan lokal agar semua HP
+            // terhubung ke Spreadsheet yang sama.
+            applyGasUrlFromQuery();
+
+            // Data hasil ujian tidak lagi dimuat dari localStorage.
+            // Sumber data hasil adalah Google Spreadsheet (lihat loadOnlineRecords).
+            state.records = [];
+            state.recordsLoaded = false;
+
             // Sinkronkan nilai ke input modal pemilik (hanya terlihat setelah PIN diverifikasi)
             document.getElementById('input-gas-url').value = state.config.gasUrl || '';
             document.getElementById('input-cfg-duration').value = state.config.durationMinutes;
             document.getElementById('input-cfg-chances').value = state.config.maxChances;
+            updateStudentLinkUI();
         }
 
         function updateLoginSummaryUI() {
@@ -1164,11 +1467,11 @@ function doPost(e) {
             if (ownerSrc) ownerSrc.textContent = `Sumber: ${state.config.sourceLabel}`;
             if (ownerSync) {
                 ownerSync.textContent = state.config.gasUrl
-                    ? 'Spreadsheet: Terhubung ke Google Apps Script (Live)'
-                    : 'Spreadsheet: Mode Simulasi Lokal & Ekspor CSV Aktif';
+                    ? 'Spreadsheet: Online (Google Sheets)'
+                    : 'Spreadsheet: Belum terhubung';
             }
             const recCount = document.getElementById('owner-record-count');
-            if (recCount) recCount.textContent = String(state.records.length);
+            if (recCount) recCount.textContent = state.recordsLoaded ? String(state.records.length) : '0';
         }
 
         /**
@@ -1216,6 +1519,7 @@ function doPost(e) {
             unlockMobileAlarmAudio();
 
             // Buka modal pakta keamanan sebelum masuk mode fullscreen
+            document.getElementById('start-pact-error').classList.add('hidden');
             openModal('modal-start-pact');
         }
 
@@ -1349,6 +1653,10 @@ function doPost(e) {
          * Mengaktifkan Audio Mobile (Jalur Media), Layar Penuh, Timer, dan Sensor Keamanan.
          */
         async function confirmStartExam() {
+            if (!state.config.gasUrl) {
+                document.getElementById('start-pact-error').classList.remove('hidden');
+                return;
+            }
             closeModal('modal-start-pact');
 
             // Pastikan seluruh mesin audio terbuka kuncinya pada interaksi klik pengguna
@@ -2246,13 +2554,14 @@ function doPost(e) {
                 pgBenar: isDisqualified ? 0 : pgBenar,
                 pgSalah: isDisqualified ? 0 : pgSalah,
                 pgKosong: isDisqualified ? state.questionsPG.length : pgKosong,
-                skorUraian: null,
+                skorUraian: isDisqualified ? 0 : null,
                 skorUraianMaks: skorUraianMaks,
-                skorAkhir: null,
+                skorAkhir: isDisqualified ? 0 : null,
                 essayScores: {},
-                graded: false,
+                graded: isDisqualified,
                 uraianTerjawab: isDisqualified ? 0 : uraianTerjawab,
                 totalUraian: state.questionsUraian.length,
+                jawabanPG: isDisqualified ? {} : { ...state.answersPG },
                 jawabanUraian: isDisqualified ? {} : { ...state.answersUraian },
                 durasi: durationStr,
                 jumlahPelanggaran: state.security.violations.length,
@@ -2260,17 +2569,17 @@ function doPost(e) {
                 logPelanggaran: [...state.security.violations]
             };
 
-            // Simpan ke Spreadsheet Lokal (localStorage)
+            // Simpan hanya di memori untuk halaman hasil; data utama dikirim ke Google Spreadsheet.
             state.records.unshift(record);
-            persistRecords();
+            state.lastRecord = record;
 
             // Jika terkunci karena kesempatan habis, tampilkan halaman terkunci
             if (isDisqualified) {
                 const logEl = document.getElementById('locked-violation-log');
                 logEl.innerHTML = state.security.violations.map(v => `<li>${escapeHTML(v)}</li>`).join('');
                 switchView('locked');
-                // Tetap kirim laporan pelanggaran ke Google Spreadsheet jika URL tersedia
-                syncRecordToGoogleSheet(record, null);
+                // Tetap kirim laporan pelanggaran ke Google Spreadsheet
+                submitRecordOnline(record);
                 return;
             }
 
@@ -2278,14 +2587,9 @@ function doPost(e) {
             renderResultPage(record);
             switchView('result');
 
-            // Sinkronisasi ke Google Spreadsheet (Google Apps Script) jika dikonfigurasi
-            syncRecordToGoogleSheet(record, (status, message) => {
-                const dot = document.getElementById('res-sync-dot');
-                const txt = document.getElementById('res-sync-text');
-                txt.textContent = message;
-                if (status === 'synced') dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300';
-                else if (status === 'syncing') dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping';
-                else dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-300';
+            // Kirim data hasil ujian ke Google Spreadsheet
+            submitRecordOnline(record, (status, message) => {
+                updateResultSyncStatus(status, message);
             });
         }
 
@@ -2400,17 +2704,6 @@ function doPost(e) {
         }
 
         /**
-         * Menyimpan seluruh rekap hasil ujian ke localStorage perangkat ini.
-         */
-        function persistRecords() {
-            try {
-                localStorage.setItem('cbt_secure_records', JSON.stringify(state.records));
-            } catch (e) {
-                console.warn('Gagal menyimpan riwayat lokal:', e);
-            }
-        }
-
-        /**
          * Mengambil bank soal yang sesuai dengan kelas pada sebuah rekap.
          */
         function getQuestionBankForRecord(rec) {
@@ -2487,9 +2780,9 @@ function doPost(e) {
         }
 
         /**
-         * Menyimpan skor uraian 0–4 per butir lalu menghitung nilai akhir 100/100.
+         * Menyimpan skor uraian 0–4 per butir langsung ke Google Spreadsheet.
          */
-        function saveEssayGrades() {
+        async function saveEssayGrades() {
             if (!state.owner.authenticated) return;
             const rec = state.records[gradingRecordIndex];
             if (!rec) return;
@@ -2507,40 +2800,275 @@ function doPost(e) {
             });
 
             const isDq = String(rec.status || '').includes('DISKUALIFIKASI');
-            rec.essayScores = scores;
-            rec.skorUraian = total;
-            rec.skorAkhir = isDq ? 0 : (rec.skorPG + total);
-            rec.graded = true;
-            rec.gradedAt = new Date().toLocaleString('id-ID');
-            persistRecords();
-            closeModal('modal-grading');
-            renderOwnerSpreadsheetTable();
-            showAdminFeedback(`Nilai uraian ${rec.nama} disimpan. Nilai akhir: ${rec.skorAkhir}/100.`, true);
-        }
+            const skorAkhir = isDq ? 0 : (rec.skorPG + total);
+            const gradedAt = new Date().toLocaleString('id-ID');
+            const btn = document.querySelector('#modal-grading button[onclick="saveEssayGrades()"]');
+            const originalLabel = btn ? btn.textContent : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Menyimpan...';
+            }
 
-        /**
-         * Mengirim payload JSON ke Google Apps Script Web App URL secara diam-diam di latar belakang.
-         * Pesan ke siswa sengaja dibuat netral agar rincian Spreadsheet tetap tersembunyi.
-         */
-        async function syncRecordToGoogleSheet(record, callback) {
-            if (!state.config.gasUrl) {
-                if (callback) callback('local', 'Jawaban berhasil direkam oleh sistem ujian.');
+            try {
+                await postToGas({
+                    action: 'grade',
+                    id: rec.id,
+                    essayScores: scores,
+                    skorUraian: total,
+                    skorAkhir: skorAkhir,
+                    graded: true,
+                    gradedAt: gradedAt
+                });
+            } catch (err) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = originalLabel;
+                }
+                showAdminFeedback('Gagal mengirim nilai ke Spreadsheet. Periksa koneksi internet.', false);
                 return;
             }
 
-            if (callback) callback('syncing', 'Mengirim jawaban ke server ujian...');
+            // Perbarui salinan di memori agar tabel langsung berubah.
+            rec.essayScores = scores;
+            rec.skorUraian = total;
+            rec.skorAkhir = skorAkhir;
+            rec.graded = true;
+            rec.gradedAt = gradedAt;
+            closeModal('modal-grading');
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = originalLabel;
+            }
+            renderOwnerSpreadsheetTable();
+            showAdminFeedback('Nilai terkirim ke Spreadsheet. Menunggu konfirmasi...', true);
+
+            const verified = await verifyGradeOnline(rec.id, skorAkhir, 4, 1200);
+            if (verified) {
+                renderOwnerSpreadsheetTable();
+                showAdminFeedback(`Nilai ${rec.nama} tersimpan di Spreadsheet. Nilai akhir: ${skorAkhir}/100.`, true);
+            } else {
+                showAdminFeedback('Nilai terkirim, tetapi Spreadsheet belum menampilkan perubahan. Klik Muat Ulang.', false);
+            }
+        }
+
+        /**
+         * Menunggu sampai nilai akhir baru terlihat di Google Spreadsheet.
+         */
+        async function verifyGradeOnline(id, expectedScore, attempts = 4, delayMs = 1200) {
+            for (let i = 0; i < attempts; i++) {
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+                try {
+                    const records = await loadOnlineRecords(false);
+                    const rec = records.find(r => r.id === id);
+                    if (rec && rec.graded && Number(rec.skorAkhir) === Number(expectedScore)) return true;
+                } catch (err) {}
+            }
+            return false;
+        }
+
+        /**
+         * Mengubah indikator status pengiriman pada halaman hasil.
+         */
+        function updateResultSyncStatus(status, message) {
+            const dot = document.getElementById('res-sync-dot');
+            const txt = document.getElementById('res-sync-text');
+            const retry = document.getElementById('res-sync-retry');
+            if (txt) txt.textContent = message;
+            if (dot) {
+                if (status === 'online') dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-300';
+                else if (status === 'syncing') dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping';
+                else if (status === 'error') dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-300';
+                else dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-300';
+            }
+            if (retry) retry.classList.toggle('hidden', !(status === 'error' || status === 'sent'));
+        }
+
+        /**
+         * Mengirim payload JSON ke Google Apps Script Web App.
+         * Mode no-cors dipakai karena Apps Script tidak mengirim header CORS untuk POST.
+         */
+        async function postToGas(payload) {
+            if (!state.config.gasUrl) {
+                throw new Error('URL Web App Google Apps Script belum diatur.');
+            }
+            if (!isValidGasUrl(state.config.gasUrl)) {
+                throw new Error('URL Web App Google Apps Script tidak valid.');
+            }
+            await fetch(state.config.gasUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        /**
+         * Permintaan GET lintas domain melalui JSONP (aman untuk GitHub Pages).
+         */
+        function fetchJsonp(url) {
+            return new Promise((resolve, reject) => {
+                const cb = 'cbtJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Waktu koneksi ke Spreadsheet habis.'));
+                }, 20000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cb] = (data) => {
+                    cleanup();
+                    resolve(data);
+                };
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('Gagal memuat data dari Google Spreadsheet.'));
+                };
+                const separator = url.indexOf('?') === -1 ? '?' : '&';
+                script.src = url + separator + 'callback=' + encodeURIComponent(cb);
+                document.body.appendChild(script);
+            });
+        }
+
+        /**
+         * Memuat seluruh data hasil ujian langsung dari Google Spreadsheet.
+         */
+        async function loadOnlineRecords(render = true) {
+            if (!state.config.gasUrl) {
+                throw new Error('URL Web App Google Apps Script belum diatur.');
+            }
+            if (!isValidGasUrl(state.config.gasUrl)) {
+                throw new Error('URL Web App Google Apps Script tidak valid.');
+            }
+            const url = new URL(state.config.gasUrl);
+            url.searchParams.set('action', 'results');
+            url.searchParams.set('_', String(Date.now()));
+            const data = await fetchJsonp(url.toString());
+            if (!data || data.status !== 'ok' || !Array.isArray(data.records)) {
+                throw new Error((data && data.message) || 'Respons data Spreadsheet tidak valid.');
+            }
+            // Tampilkan data terbaru lebih dahulu.
+            state.records = data.records.slice().reverse();
+            state.recordsLoaded = true;
+            if (render) {
+                renderOwnerSpreadsheetTable();
+                updateLoginSummaryUI();
+            }
+            return state.records;
+        }
+
+        /**
+         * Memuat data online dengan status loading/error di dalam Panel Pemilik.
+         */
+        async function loadOnlineRecordsWithFeedback() {
+            if (!state.owner.authenticated) return;
+            const tbody = document.getElementById('spreadsheet-table-body');
+            if (!tbody) return;
+
+            if (!state.config.gasUrl) {
+                state.records = [];
+                state.recordsLoaded = false;
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="p-8 text-center text-slate-500">
+                            URL Web App Google Apps Script belum diatur. Buka tab Pengaturan untuk menghubungkan Spreadsheet.
+                        </td>
+                    </tr>
+                `;
+                updateLoginSummaryUI();
+                showAdminFeedback('Atur URL Web App Google Apps Script terlebih dahulu.', false);
+                return;
+            }
+            if (state.onlineLoading) return;
+
+            state.onlineLoading = true;
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="p-8 text-center text-slate-400">
+                        Memuat data langsung dari Google Spreadsheet...
+                    </td>
+                </tr>
+            `;
+
             try {
-                // Menggunakan mode no-cors agar Google Apps Script tidak terblokir CORS browser
-                await fetch(state.config.gasUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(record)
-                });
-                if (callback) callback('synced', 'Jawaban berhasil terkirim ke server ujian!');
+                await loadOnlineRecords(false);
+                state.recordsLoaded = true;
+                renderOwnerSpreadsheetTable();
+                showAdminFeedback(`Berhasil memuat ${state.records.length} data dari Google Spreadsheet.`, true);
             } catch (err) {
-                console.error('Gagal kirim ke server ujian:', err);
-                if (callback) callback('local', 'Jawaban tersimpan aman di sistem perangkat.');
+                state.recordsLoaded = false;
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="p-8 text-center text-rose-600">
+                            ${escapeHTML(err.message || 'Gagal memuat data dari Spreadsheet.')}
+                        </td>
+                    </tr>
+                `;
+                showAdminFeedback(err.message || 'Gagal memuat data dari Spreadsheet.', false);
+            } finally {
+                state.onlineLoading = false;
+                updateLoginSummaryUI();
+            }
+        }
+
+        /**
+         * Menunggu sampai record benar-benar muncul di Google Spreadsheet.
+         */
+        async function verifyRecordOnline(id, attempts = 4, delayMs = 1200) {
+            for (let i = 0; i < attempts; i++) {
+                await new Promise(resolve => setTimeout(resolve, delayMs));
+                try {
+                    const records = await loadOnlineRecords(false);
+                    if (records.some(r => r.id === id)) return true;
+                } catch (err) {}
+            }
+            return false;
+        }
+
+        /**
+         * Mengirim satu record hasil ujian ke Google Spreadsheet lalu memverifikasinya.
+         */
+        async function submitRecordOnline(record, callback) {
+            state.lastRecord = record;
+            if (!state.config.gasUrl) {
+                updateResultSyncStatus('error', 'URL Spreadsheet belum diatur oleh pengawas.');
+                if (callback) callback('error', 'URL Spreadsheet belum diatur oleh pengawas.');
+                return false;
+            }
+
+            updateResultSyncStatus('syncing', 'Menyimpan jawaban ke Google Spreadsheet...');
+            if (callback) callback('syncing', 'Menyimpan jawaban ke Google Spreadsheet...');
+
+            try {
+                await postToGas({ action: 'submit', ...record });
+            } catch (err) {
+                console.error('Gagal mengirim hasil ke Spreadsheet:', err);
+                updateResultSyncStatus('error', 'Gagal mengirim ke Spreadsheet. Periksa koneksi internet.');
+                if (callback) callback('error', 'Gagal mengirim ke Spreadsheet. Periksa koneksi internet.');
+                return false;
+            }
+
+            const verified = await verifyRecordOnline(record.id, 4, 1200);
+            if (verified) {
+                updateResultSyncStatus('online', 'Jawaban tersimpan di Google Spreadsheet.');
+                if (callback) callback('online', 'Jawaban tersimpan di Google Spreadsheet.');
+                return true;
+            }
+
+            updateResultSyncStatus('sent', 'Jawaban terkirim. Spreadsheet sedang diperbarui...');
+            if (callback) callback('sent', 'Jawaban terkirim. Spreadsheet sedang diperbarui...');
+            return true;
+        }
+
+        function retrySubmitOnline() {
+            if (state.lastRecord) {
+                submitRecordOnline(state.lastRecord, (status, message) => {
+                    updateResultSyncStatus(status, message);
+                });
             }
         }
 
@@ -2605,6 +3133,11 @@ function doPost(e) {
             updateLoginSummaryUI();
             switchOwnerTab('config');
             openModal('modal-admin');
+
+            // Muat jumlah data online di latar belakang (tanpa mengganggu panel).
+            if (state.config.gasUrl) {
+                loadOnlineRecords(false).then(() => updateLoginSummaryUI()).catch(() => {});
+            }
         }
 
         /**
@@ -2623,7 +3156,6 @@ function doPost(e) {
             const toggleScriptBtn = document.getElementById('btn-toggle-script');
             if (toggleScriptBtn) toggleScriptBtn.textContent = 'Tampilkan Skrip';
 
-            toggleClearRecordsConfirm(false);
             // Kosongkan isi tabel DOM saat ditutup agar data Spreadsheet tidak tertinggal di memori tampilan
             const tbody = document.getElementById('spreadsheet-table-body');
             if (tbody) tbody.innerHTML = '';
@@ -2653,7 +3185,7 @@ function doPost(e) {
             });
 
             if (tabName === 'sheet') {
-                renderOwnerSpreadsheetTable();
+                loadOnlineRecordsWithFeedback();
             }
         }
 
@@ -2714,20 +3246,63 @@ function doPost(e) {
         function saveAdminConfig() {
             if (!state.owner.authenticated) return;
             const url = document.getElementById('input-gas-url').value.trim();
+            if (url && !isValidGasUrl(url)) {
+                showAdminFeedback('URL tidak valid. Gunakan URL Web App Google Apps Script yang berakhiran /exec.', false);
+                return;
+            }
             const dur = Math.max(5, Math.min(180, parseInt(document.getElementById('input-cfg-duration').value, 10) || 120));
             const chances = Math.max(1, Math.min(5, parseInt(document.getElementById('input-cfg-chances').value, 10) || 2));
+            const urlChanged = state.config.gasUrl !== url;
 
             state.config.gasUrl = url;
             state.config.durationMinutes = dur;
             state.config.maxChances = chances;
             state.config.configVersion = 2;
+            state.config.sourceLabel = url ? 'Google Spreadsheet Online' : 'Paket Soal PJOK Kelas VII & VIII';
+            if (urlChanged) {
+                state.records = [];
+                state.recordsLoaded = false;
+            }
 
             try {
                 localStorage.setItem('cbt_secure_config', JSON.stringify(state.config));
             } catch (e) {}
 
             updateLoginSummaryUI();
-            showAdminFeedback('Pengaturan berhasil disimpan!', true);
+            updateStudentLinkUI();
+            showAdminFeedback(url
+                ? 'Pengaturan berhasil disimpan! Salin Tautan Ujian untuk Siswa agar semua HP terhubung ke Spreadsheet ini.'
+                : 'Pengaturan berhasil disimpan. Isi URL Web App agar hasil ujian dapat disimpan online.', url ? true : false);
+        }
+
+        /**
+         * Menguji koneksi ke Web App Apps Script dan memastikan sheet Hasil siap.
+         */
+        async function testSpreadsheetConnection() {
+            if (!state.owner.authenticated) return;
+            const url = document.getElementById('input-gas-url').value.trim() || state.config.gasUrl;
+            if (!url) {
+                showAdminFeedback('Masukkan URL Web App Google Apps Script terlebih dahulu.', false);
+                return;
+            }
+            if (!isValidGasUrl(url)) {
+                showAdminFeedback('URL tidak valid. Gunakan URL Web App Google Apps Script yang berakhiran /exec.', false);
+                return;
+            }
+            showAdminFeedback('Menguji koneksi ke Google Spreadsheet...', true);
+            try {
+                const target = new URL(url);
+                target.searchParams.set('action', 'ping');
+                target.searchParams.set('_', String(Date.now()));
+                const data = await fetchJsonp(target.toString());
+                if (data && data.status === 'ok') {
+                    showAdminFeedback('Koneksi berhasil. Google Spreadsheet siap menerima data hasil ujian.', true);
+                } else {
+                    showAdminFeedback((data && data.message) || 'Koneksi gagal. Periksa deployment Apps Script.', false);
+                }
+            } catch (err) {
+                showAdminFeedback('Koneksi gagal. Pastikan URL /exec benar dan akses deployment "Siapa saja".', false);
+            }
         }
 
         /**
@@ -2738,6 +3313,10 @@ function doPost(e) {
             const url = document.getElementById('input-gas-url').value.trim();
             if (!url) {
                 showAdminFeedback('Masukkan URL Web App Google Apps Script terlebih dahulu.', false);
+                return;
+            }
+            if (!isValidGasUrl(url)) {
+                showAdminFeedback('URL tidak valid. Gunakan URL Web App Google Apps Script yang berakhiran /exec.', false);
                 return;
             }
             showAdminFeedback('Menghubungi Google Spreadsheet untuk memuat soal...', true);
@@ -2773,6 +3352,36 @@ function doPost(e) {
         }
 
         /**
+         * Menyalin tautan ujian siswa yang sudah membawa URL penyimpanan Spreadsheet.
+         */
+        async function copyStudentLink() {
+            if (!state.owner.authenticated) return;
+            const link = buildStudentLink();
+            if (!link) {
+                showAdminFeedback('Simpan URL Web App Google Apps Script terlebih dahulu.', false);
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(link);
+                showAdminFeedback('Tautan ujian siswa berhasil disalin. Bagikan tautan ini ke seluruh siswa.', true);
+                return;
+            } catch (err) {}
+
+            const input = document.getElementById('input-student-link');
+            if (input) {
+                input.focus();
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showAdminFeedback('Tautan ujian siswa berhasil disalin. Bagikan tautan ini ke seluruh siswa.', true);
+                    return;
+                } catch (err) {}
+            }
+            showAdminFeedback('Gagal menyalin otomatis. Tampilkan lalu salin tautan secara manual.', false);
+        }
+
+        /**
          * Menyalin kode Google Apps Script menggunakan document.execCommand('copy') agar aman di iframe.
          */
         function copyGasScript() {
@@ -2795,7 +3404,7 @@ function doPost(e) {
         }
 
         /**
-         * Merender tabel Spreadsheet lokal khusus di dalam Panel Pemilik yang terverifikasi.
+         * Merender tabel data hasil ujian dari Google Spreadsheet di Panel Pemilik.
          */
         function renderOwnerSpreadsheetTable() {
             if (!state.owner.authenticated) return;
@@ -2805,7 +3414,7 @@ function doPost(e) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="9" class="p-8 text-center text-slate-400">
-                            Belum ada data peserta yang menyelesaikan ujian.
+                            ${state.recordsLoaded ? 'Belum ada data peserta di Google Spreadsheet.' : 'Klik Muat Ulang untuk mengambil data dari Google Spreadsheet.'}
                         </td>
                     </tr>
                 `;
@@ -2853,22 +3462,6 @@ function doPost(e) {
             }
         }
 
-        function toggleClearRecordsConfirm(show) {
-            const box = document.getElementById('box-clear-records-confirm');
-            if (box) box.classList.toggle('hidden', !show);
-        }
-
-        function confirmClearLocalRecords() {
-            if (!state.owner.authenticated) return;
-            state.records = [];
-            try {
-                localStorage.removeItem('cbt_secure_records');
-            } catch (e) {}
-            toggleClearRecordsConfirm(false);
-            renderOwnerSpreadsheetTable();
-            showAdminFeedback('Seluruh rekap data lokal berhasil dibersihkan.', true);
-        }
-
         /**
          * Mengekspor seluruh rekap hasil ke berkas .CSV (hanya dapat dijalankan oleh pemilik).
          */
@@ -2879,14 +3472,15 @@ function doPost(e) {
                 return;
             }
 
-            const headers = ['Waktu', 'Nama', 'Kelas', 'Skor PG', 'PG Maks', 'PG Benar', 'PG Salah', 'PG Kosong', 'Skor Uraian', 'Uraian Maks', 'Nilai Akhir', 'Uraian Terjawab', 'Durasi', 'Pelanggaran', 'Status', 'Sudah Dikoreksi', 'Jawaban Uraian'];
+            const headers = ['ID', 'Waktu', 'Nama', 'Kelas', 'Skor PG', 'PG Maks', 'PG Benar', 'PG Salah', 'PG Kosong', 'Jawaban PG (JSON)', 'Skor Uraian', 'Uraian Maks', 'Nilai Akhir', 'Uraian Terjawab', 'Durasi', 'Pelanggaran', 'Status', 'Sudah Dikoreksi', 'Jawaban Uraian (JSON)'];
             const rows = state.records.map(r => {
                 const bank = getQuestionBankForRecord(r);
                 const pgMaks = r.skorPGMaks || (bank.pg.length * 2) || 80;
                 const uraianMaks = r.skorUraianMaks || (bank.uraian.length * 4) || 20;
                 return [
-                    r.timestamp, r.nama, r.kelas, r.skorPG, pgMaks,
+                    r.id, r.timestamp, r.nama, r.kelas, r.skorPG, pgMaks,
                     r.pgBenar, r.pgSalah, r.pgKosong,
+                    JSON.stringify(r.jawabanPG || {}),
                     typeof r.skorUraian === 'number' ? r.skorUraian : '',
                     uraianMaks,
                     typeof r.skorAkhir === 'number' ? r.skorAkhir : '',

@@ -1,6 +1,6 @@
 # CBT Secure Exam
 
-Aplikasi ujian berbasis komputer (CBT) dalam satu file HTML, siap dijalankan langsung di browser tanpa server.
+Aplikasi ujian berbasis komputer (CBT) dalam satu file HTML, siap dijalankan langsung di browser tanpa server aplikasi sendiri.
 
 ## Fitur
 
@@ -12,8 +12,8 @@ Aplikasi ujian berbasis komputer (CBT) dalam satu file HTML, siap dijalankan lan
 - Timer ujian bawaan **120 menit** (dapat diubah di Panel Pemilik)
 - Mode keamanan (deteksi pindah tab, alarm, dan pengawasan)
 - Panel pemilik dengan PIN untuk koreksi nilai dan unduh CSV
-- Integrasi Google Form / Google Spreadsheet melalui Google Apps Script (opsional)
-- Penyimpanan lokal sebagai fallback (mode simulasi)
+- **Penyimpanan hasil ujian online langsung ke Google Spreadsheet** melalui Google Apps Script
+- Tautan ujian siswa otomatis membawa alamat penyimpanan, sehingga tidak perlu mengatur URL di setiap HP
 
 ## Demo
 
@@ -21,16 +21,63 @@ GitHub Pages: https://whitebataknese.github.io/cbt-secure-exam/
 
 ## Cara Pakai
 
-1. Buka tautan demo di atas.
-2. Login sebagai peserta, atau masuk ke Panel Pemilik untuk mengatur durasi, sumber soal, dan mengoreksi nilai uraian.
-3. Setelah peserta mengirim ujian, buka **Panel Pemilik → Data Spreadsheet → Koreksi**, lalu isi skor 0–4 untuk setiap soal uraian.
-4. Nilai akhir akan dihitung otomatis dan dapat diunduh melalui tombol **Unduh CSV**.
+1. Buka tautan aplikasi di atas.
+2. Login sebagai peserta, atau masuk ke Panel Pemilik untuk mengatur durasi dan menyiapkan koneksi Spreadsheet.
+3. Setelah peserta mengirim ujian, buka **Panel Pemilik → Data Spreadsheet → Muat Ulang**, lalu klik **Koreksi** untuk mengisi skor 0–4 setiap soal uraian.
+4. Nilai akhir dihitung otomatis, dikirim ke Spreadsheet, dan dapat diunduh melalui tombol **Unduh CSV**.
 
-## Integrasi Google Spreadsheet (Opsional)
+## Integrasi Google Spreadsheet
 
-1. Buka Spreadsheet, pilih **Ekstensi > Apps Script**.
-2. Tempel template kode yang tersedia di Panel Pemilik.
-3. Deploy sebagai **Aplikasi Web** dengan akses **Siapa saja**.
-4. Salin URL `/exec` ke kolom konfigurasi di Panel Pemilik.
+Hasil ujian **wajib** tersimpan online. Aplikasi tidak memakai penyimpanan lokal sebagai sumber data hasil.
 
-> Catatan: konfigurasi (URL Apps Script, PIN, dan data lokal) disimpan di `localStorage` browser masing-masing perangkat, bukan di server.
+### 1. Siapkan Spreadsheet dan Apps Script
+
+1. Buat atau buka Google Spreadsheet.
+2. Pilih **Ekstensi → Apps Script**.
+3. Hapus isi `Code.gs`, lalu tempel kode dari **Panel Pemilik → Pengaturan → Skrip Google Apps Script** (tombol **Salin Kode**).
+4. Simpan proyek Apps Script.
+
+### 2. Deploy sebagai Web App
+
+1. Klik **Terapkan (Deploy) → Aplikasi Web**.
+2. Isi:
+   - **Jalankan sebagai:** *Saya (Me)*
+   - **Siapa yang memiliki akses:** *Siapa saja (Anyone)*
+3. Klik **Terapkan**, lalu salin URL yang berakhiran **`/exec`**.
+
+> Setiap kali kode Apps Script diubah, lakukan **Deploy → Kelola deployment → Edit → Versi baru** agar perubahan aktif.
+
+### 3. Hubungkan Aplikasi
+
+1. Buka **Panel Pemilik** (PIN awal: `202699`).
+2. Tempel URL `/exec` ke kolom **URL Web App Google Apps Script**, lalu klik **Simpan Pengaturan**.
+3. Klik **Tes Koneksi Spreadsheet** untuk memastikan koneksi berhasil.
+4. Klik **Salin Tautan** pada bagian **Tautan Ujian untuk Siswa**, lalu bagikan tautan tersebut ke seluruh siswa.
+
+Tautan siswa berbentuk:
+
+```text
+https://whitebataknese.github.io/cbt-secure-exam/?gas=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2F...%2Fexec&dur=120&ch=2
+```
+
+Parameter `dur` adalah durasi ujian dalam menit dan `ch` adalah batas kesempatan keamanan. Saat tautan dibuka, aplikasi menyimpan pengaturan tersebut di perangkat siswa lalu menghapus parameter tautan dari address bar. Semua jawaban siswa akan masuk ke sheet **Hasil** yang dibuat otomatis.
+
+### 4. Format Sheet Hasil
+
+Sheet **Hasil** dibuat otomatis dengan kolom:
+
+`ID, Waktu, Nama, Kelas, Kelas Kode, Skor PG, PG Maks, PG Benar, PG Salah, PG Kosong, Jawaban PG (JSON), Skor Uraian, Uraian Maks, Nilai Akhir, Status Koreksi, Skor Per Uraian (JSON), Uraian Terjawab, Total Uraian, Jawaban Uraian (JSON), Durasi, Pelanggaran, Status, Log Pelanggaran, Waktu Koreksi`
+
+Sheet lama yang formatnya berbeda akan diganti namanya menjadi `Hasil_Lama_<tanggal>` agar datanya tidak hilang.
+
+### 5. Menghapus Data
+
+Hapus baris data langsung di Google Spreadsheet. Tombol hapus dari aplikasi sengaja tidak disediakan agar data tidak bisa terhapus tanpa sengaja.
+
+## Catatan Teknis
+
+- Aplikasi adalah halaman statis; koneksi ke Spreadsheet memakai **JSONP** untuk membaca data dan **POST `no-cors`** untuk mengirim data.
+- URL Web App disimpan di `localStorage` perangkat pemilik dan perangkat siswa yang membuka tautan ujian.
+- PIN Pemilik dan pengaturan durasi juga disimpan di `localStorage` perangkat masing-masing. PIN awal: `202699` (segera ubah melalui tab **Ubah PIN Pemilik**).
+- Bank soal utama tertanam di `index.html`; gambar soal Kelas VII berada di folder `assets/`.
+- Sheet **Soal** bersifat opsional. Jika ada, soal dapat dimuat dari Spreadsheet melalui tombol **Muat Soal dari Google Sheet Sekarang**.
